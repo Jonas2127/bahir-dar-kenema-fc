@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <h:head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>
+            <ui:insert name="title">Bahir Dar Kenema FC - The Waves of Tana</ui:insert>
+        </title>
+        
+        <h:outputStylesheet library="css" name="style.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+    </h:head>
+    
+    <h:body>
+        <div class="page-wrapper">
+            
+            <!-- HEADER -->
+            <header class="main-header">
+                <div class="header-container">
+                    <!-- Logo -->
+                    <div class="logo-section">
+                        <h:outputLink value="index.xhtml">
+                            <h:graphicImage library="images" name="logo.png" alt="Bahir Dar Kenema FC" styleClass="club-logo"/>
+                        </h:outputLink>
+                        <div class="club-name">
+                            <h1>Bahir Dar Kenema FC</h1>
+                            <span class="slogan">The Waves of Tana</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Navigation -->
+                    <nav class="main-nav">
+                        <ul class="nav-menu">
+                            <li><h:link outcome="/index" styleClass="nav-link">Home</h:link></li>
+                            <li><h:link outcome="/squad" styleClass="nav-link">Squad</h:link></li>
+                            <li><h:link outcome="/match-center" styleClass="nav-link">Match Center</h:link></li>
+                            <li><h:link outcome="/news" styleClass="nav-link">News</h:link></li>
+                            <li><h:link outcome="/transfer-news" styleClass="nav-link">Transfers</h:link></li>
+                            <li><h:link outcome="/tickets" styleClass="nav-link">Tickets</h:link></li>
+                            <li><h:link outcome="/history" styleClass="nav-link">History</h:link></li>
+                            <li><h:link outcome="/about" styleClass="nav-link">About Us</h:link></li>
+                            <li><h:link outcome="/contact" styleClass="nav-link">Contact</h:link></li>
+                        </ul>
+                    </nav>
+                    
+                    <!-- User Section -->
+                    <div class="user-section">
+                        <h:form id="userForm">
+                            <h:panelGroup rendered="#{siteUserController.userLoggedIn}">
+                                <span class="user-name">
+                                    <i class="fa fa-user"></i>
+                                    #{siteUserController.loggedInUser.fullName}
+                                </span>
+                                <p:commandButton value="Logout" action="#{siteUserController.logout}" 
+                                                 styleClass="btn btn-outline" ajax="false"/>
+                            </h:panelGroup>
+                            
+                            <h:panelGroup rendered="#{adminUserController.adminLoggedIn}">
+                                <span class="user-name">
+                                    <i class="fa fa-user"></i>
+                                    #{adminUserController.loggedInAdmin.username}
+                                </span>
+                                <h:link outcome="/admin/dashboard" styleClass="btn btn-admin">
+                                    <i class="fa fa-dashboard"></i> Admin
+                                </h:link>
+                                <p:commandButton value="Logout" action="#{adminUserController.adminLogout}" 
+                                                 styleClass="btn btn-outline" ajax="false"/>
+                            </h:panelGroup>
+                            
+                            <h:panelGroup rendered="#{!siteUserController.userLoggedIn and !adminUserController.adminLoggedIn}">
+                                <h:outputLink value="login.xhtml" styleClass="btn btn-outline">Login</h:outputLink>
+                                <h:outputLink value="register.xhtml" styleClass="btn btn-primary">Sign Up</h:outputLink>
+                            </h:panelGroup>
+                        </h:form>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                <ui:insert name="content"/>
+            </main>
+            
+            <!-- FOOTER -->
+            <footer class="main-footer">
+                <div class="footer-container">
+                    <div class="footer-section">
+                        <h3>Quick Links</h3>
+                        <ul class="footer-links">
+                            <li><h:link outcome="/index">Home</h:link></li>
+                            <li><h:link outcome="/squad">Squad</h:link></li>
+                            <li><h:link outcome="/match-center">Match Center</h:link></li>
+                            <li><h:link outcome="/news">News</h:link></li>
+                            <li><h:link outcome="/tickets">Tickets</h:link></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Contact Us</h3>
+                        <ul class="contact-info">
+                            <li><i class="fa fa-map-marker"></i> Bahir Dar Stadium</li>
+                            <li><i class="fa fa-map-marker"></i> Bahir Dar, Ethiopia</li>
+                            <li><i class="fa fa-phone"></i> +251 58 220 1234</li>
+                            <li><i class="fa fa-envelope"></i> info@bahirdarkenema.com</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>Follow Us</h3>
+                        <div class="social-links">
+                            <a href="#" class="social-icon"><i class="fa fa-facebook"></i></a>
+                            <a href="#" class="social-icon"><i class="fa fa-twitter"></i></a>
+                            <a href="#" class="social-icon"><i class="fa fa-instagram"></i></a>
+                            <a href="#" class="social-icon"><i class="fa fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>About the Club</h3>
+                        <p>Bahir Dar Kenema FC, known as "The Waves of Tana", is a professional football club based in Bahir Dar, Ethiopia.</p>
+                    </div>
+                </div>
+                
+                <div class="footer-bottom">
+                    <p>&#169; 2025 Bahir Dar Kenema FC. All Rights Reserved.</p>
+                    <p style="margin-top: 5px; font-size: 12px; color: #999999;">
+                        Developed by <span style="color: #FFD700;">Your Name Here</span>
+                    </p>
+                </div>
+            </footer>
+            
+        </div>
+        
+        <h:form id="growlForm">
+            <p:growl id="growl" showDetail="true" life="3000"/>
+        </h:form>
+        
+    </h:body>
+</html>

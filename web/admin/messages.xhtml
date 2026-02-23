@@ -1,0 +1,131 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/admin-template.xhtml">
+        
+        <ui:define name="title">Messages - Admin Panel</ui:define>
+        <ui:define name="pageTitle">Contact Messages</ui:define>
+        
+        <ui:define name="content">
+            
+            <h:form id="messagesForm">
+                <p:messages showDetail="true" closable="true"/>
+                
+                <div class="card">
+                    <h3 style="color: #0047AB; margin-bottom: 20px;">
+                        <i class="fa fa-envelope"></i> Inbox
+                    </h3>
+                    
+                    <p:dataTable value="#{adminMessagesController.messages}" var="msg"
+                                 styleClass="admin-table" paginator="true" rows="10"
+                                 emptyMessage="No messages found">
+                        
+                        <p:column headerText="Status" style="width: 60px; text-align: center;">
+                            <h:panelGroup rendered="#{msg.isRead}">
+                                <i class="fa fa-envelope-open-o" style="color: #999999;" title="Read"></i>
+                            </h:panelGroup>
+                            <h:panelGroup rendered="#{not msg.isRead}">
+                                <i class="fa fa-envelope" style="color: #0047AB;" title="Unread"></i>
+                            </h:panelGroup>
+                        </p:column>
+                        
+                        <p:column headerText="From" style="width: 120px;">
+                            #{msg.senderName}
+                        </p:column>
+                        
+                        <p:column headerText="Email" style="width: 180px;">
+                            #{msg.senderEmail}
+                        </p:column>
+                        
+                        <p:column headerText="Subject" style="width: 120px;">
+                            #{msg.subject}
+                        </p:column>
+                        
+                        <p:column headerText="Message">
+                            #{msg.message}
+                        </p:column>
+                        
+                        <p:column headerText="Date" style="width: 130px;">
+                            <h:outputText value="#{msg.createdAt}">
+                                <f:convertDateTime pattern="MMM dd, yyyy HH:mm"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width: 100px;">
+                            <p:commandButton icon="fa fa-eye" title="View Full Message"
+                                             actionListener="#{adminMessagesController.setSelectedMessage(msg)}"
+                                             update=":messageDialogForm" oncomplete="PF('messageDlg').show()"
+                                             style="background: #0047AB; color: white; border: none; padding: 5px 10px; margin-right: 5px;"
+                                             process="@this"/>
+                            <p:commandButton icon="fa fa-trash" title="Delete"
+                                             action="#{adminMessagesController.deleteMessage(msg)}"
+                                             update="@form" 
+                                             style="background: #dc3545; color: white; border: none; padding: 5px 10px;"
+                                             process="@this"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </h:form>
+            
+            <!-- Message Detail Dialog -->
+            <p:dialog id="messageDialog" header="Message Details" widgetVar="messageDlg" 
+                      modal="true" resizable="false" draggable="true" closable="true" 
+                      width="550" showEffect="fade" hideEffect="fade">
+                <h:form id="messageDialogForm">
+                    <div style="padding: 15px; max-height: 450px; overflow-y: auto;">
+                        <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #333;">
+                            <label style="color: #FFD700; font-weight: bold; display: block; margin-bottom: 5px;">From:</label>
+                            <span style="color: white; font-size: 16px;">#{adminMessagesController.selectedMessage.senderName}</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #333;">
+                            <label style="color: #FFD700; font-weight: bold; display: block; margin-bottom: 5px;">Email:</label>
+                            <span style="color: #87CEEB; font-size: 14px;">#{adminMessagesController.selectedMessage.senderEmail}</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #333;">
+                            <label style="color: #FFD700; font-weight: bold; display: block; margin-bottom: 5px;">Subject:</label>
+                            <span style="color: white; font-size: 15px;">#{adminMessagesController.selectedMessage.subject}</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid #333;">
+                            <label style="color: #FFD700; font-weight: bold; display: block; margin-bottom: 5px;">Date:</label>
+                            <h:outputText value="#{adminMessagesController.selectedMessage.createdAt}" style="color: #ccc; font-size: 14px;">
+                                <f:convertDateTime pattern="MMMM dd, yyyy HH:mm"/>
+                            </h:outputText>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <label style="color: #FFD700; font-weight: bold; display: block; margin-bottom: 10px;">Message:</label>
+                            <div style="background: #0a0f18; padding: 15px; border-radius: 8px; border: 1px solid #0047AB; color: white; line-height: 1.6; white-space: pre-wrap; min-height: 100px; max-height: 300px; overflow-y: auto;">
+                                #{adminMessagesController.selectedMessage.message}
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <p:commandButton value="Close" type="button" onclick="PF('messageDlg').hide()"
+                                             style="background: #0047AB; color: white; border: none; padding: 10px 30px; border-radius: 5px; font-weight: bold; cursor: pointer;"/>
+                        </div>
+                    </div>
+                </h:form>
+            </p:dialog>
+            
+            <style>
+                .ui-dialog { background: #1e2a3a !important; border: 2px solid #0047AB !important; border-radius: 8px !important; }
+                .ui-dialog-titlebar { background: #0047AB !important; color: white !important; padding: 15px !important; }
+                .ui-dialog-title { color: white !important; font-size: 18px !important; font-weight: bold !important; }
+                .ui-dialog-titlebar-close { background: #dc3545 !important; border: none !important; border-radius: 4px !important; }
+                .ui-dialog-titlebar-close span { color: white !important; }
+                .ui-dialog-content { background: #1e2a3a !important; padding: 0 !important; }
+            </style>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

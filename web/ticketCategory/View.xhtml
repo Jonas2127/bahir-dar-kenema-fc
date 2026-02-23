@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewTicketCategoryTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewTicketCategoryLabel_id}"/>
+                    <h:outputText value="#{ticketCategoryController.selected.id}" title="#{bundle.ViewTicketCategoryTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewTicketCategoryLabel_categoryName}"/>
+                    <h:outputText value="#{ticketCategoryController.selected.categoryName}" title="#{bundle.ViewTicketCategoryTitle_categoryName}"/>
+                    <h:outputText value="#{bundle.ViewTicketCategoryLabel_price}"/>
+                    <h:outputText value="#{ticketCategoryController.selected.price}" title="#{bundle.ViewTicketCategoryTitle_price}"/>
+                    <h:outputText value="#{bundle.ViewTicketCategoryLabel_totalSeats}"/>
+                    <h:outputText value="#{ticketCategoryController.selected.totalSeats}" title="#{bundle.ViewTicketCategoryTitle_totalSeats}"/>
+                    <h:outputText value="#{bundle.ViewTicketCategoryLabel_availableSeats}"/>
+                    <h:outputText value="#{ticketCategoryController.selected.availableSeats}" title="#{bundle.ViewTicketCategoryTitle_availableSeats}"/>
+                    <h:outputText value="#{bundle.ViewTicketCategoryLabel_description}"/>
+                    <h:outputText value="#{ticketCategoryController.selected.description}" title="#{bundle.ViewTicketCategoryTitle_description}"/>
+                    <h:outputText value="#{bundle.ViewTicketCategoryLabel_createdAt}"/>
+                    <h:outputText value="#{ticketCategoryController.selected.createdAt}" title="#{bundle.ViewTicketCategoryTitle_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewTicketCategoryLabel_matchId}"/>
+                    <h:outputText value="#{ticketCategoryController.selected.matchId}" title="#{bundle.ViewTicketCategoryTitle_matchId}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{ticketCategoryController.destroyAndView}" value="#{bundle.ViewTicketCategoryDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewTicketCategoryEditLink}"/>
+                <br />
+                <h:commandLink action="#{ticketCategoryController.prepareCreate}" value="#{bundle.ViewTicketCategoryCreateLink}" />
+                <br />
+                <h:commandLink action="#{ticketCategoryController.prepareList}" value="#{bundle.ViewTicketCategoryShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewTicketCategoryIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewTransferNewsTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_id}"/>
+                    <h:outputText value="#{transferNewsController.selected.id}" title="#{bundle.ViewTransferNewsTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_playerName}"/>
+                    <h:outputText value="#{transferNewsController.selected.playerName}" title="#{bundle.ViewTransferNewsTitle_playerName}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_previousClub}"/>
+                    <h:outputText value="#{transferNewsController.selected.previousClub}" title="#{bundle.ViewTransferNewsTitle_previousClub}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_newClub}"/>
+                    <h:outputText value="#{transferNewsController.selected.newClub}" title="#{bundle.ViewTransferNewsTitle_newClub}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_transferType}"/>
+                    <h:outputText value="#{transferNewsController.selected.transferType}" title="#{bundle.ViewTransferNewsTitle_transferType}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_transferFee}"/>
+                    <h:outputText value="#{transferNewsController.selected.transferFee}" title="#{bundle.ViewTransferNewsTitle_transferFee}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_transferDate}"/>
+                    <h:outputText value="#{transferNewsController.selected.transferDate}" title="#{bundle.ViewTransferNewsTitle_transferDate}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_description}"/>
+                    <h:outputText value="#{transferNewsController.selected.description}" title="#{bundle.ViewTransferNewsTitle_description}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_imagePath}"/>
+                    <h:outputText value="#{transferNewsController.selected.imagePath}" title="#{bundle.ViewTransferNewsTitle_imagePath}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_isFeatured}"/>
+                    <h:outputText value="#{transferNewsController.selected.isFeatured}" title="#{bundle.ViewTransferNewsTitle_isFeatured}"/>
+                    <h:outputText value="#{bundle.ViewTransferNewsLabel_createdAt}"/>
+                    <h:outputText value="#{transferNewsController.selected.createdAt}" title="#{bundle.ViewTransferNewsTitle_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{transferNewsController.destroyAndView}" value="#{bundle.ViewTransferNewsDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewTransferNewsEditLink}"/>
+                <br />
+                <h:commandLink action="#{transferNewsController.prepareCreate}" value="#{bundle.ViewTransferNewsCreateLink}" />
+                <br />
+                <h:commandLink action="#{transferNewsController.prepareList}" value="#{bundle.ViewTransferNewsShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewTransferNewsIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

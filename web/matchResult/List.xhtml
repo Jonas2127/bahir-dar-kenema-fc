@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListMatchResultTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListMatchResultEmpty}" rendered="#{matchResultController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{matchResultController.items.rowCount > 0}">
+                    <h:outputText value="#{matchResultController.pagination.pageFirstItem + 1}..#{matchResultController.pagination.pageLastItem + 1}/#{matchResultController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{matchResultController.previous}" value="#{bundle.Previous} #{matchResultController.pagination.pageSize}" rendered="#{matchResultController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{matchResultController.next}" value="#{bundle.Next} #{matchResultController.pagination.pageSize}" rendered="#{matchResultController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{matchResultController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_id}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.id}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_opponent}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.opponent}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_matchDate}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.matchDate}">
+                                <f:convertDateTime pattern="MM/dd/yyyy" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_homeScore}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.homeScore}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_awayScore}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.awayScore}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_venue}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.venue}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_competition}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.competition}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_isHomeGame}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.isHomeGame}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListMatchResultTitle_createdAt}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.createdAt}">
+                                <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{matchResultController.prepareView}" value="#{bundle.ListMatchResultViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{matchResultController.prepareEdit}" value="#{bundle.ListMatchResultEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{matchResultController.destroy}" value="#{bundle.ListMatchResultDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{matchResultController.prepareCreate}" value="#{bundle.ListMatchResultCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListMatchResultIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

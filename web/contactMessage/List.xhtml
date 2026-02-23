@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListContactMessageTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListContactMessageEmpty}" rendered="#{contactMessageController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{contactMessageController.items.rowCount > 0}">
+                    <h:outputText value="#{contactMessageController.pagination.pageFirstItem + 1}..#{contactMessageController.pagination.pageLastItem + 1}/#{contactMessageController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{contactMessageController.previous}" value="#{bundle.Previous} #{contactMessageController.pagination.pageSize}" rendered="#{contactMessageController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{contactMessageController.next}" value="#{bundle.Next} #{contactMessageController.pagination.pageSize}" rendered="#{contactMessageController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{contactMessageController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListContactMessageTitle_id}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.id}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListContactMessageTitle_senderName}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.senderName}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListContactMessageTitle_senderEmail}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.senderEmail}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListContactMessageTitle_subject}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.subject}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListContactMessageTitle_message}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.message}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListContactMessageTitle_isRead}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.isRead}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListContactMessageTitle_createdAt}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.createdAt}">
+                                <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{contactMessageController.prepareView}" value="#{bundle.ListContactMessageViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{contactMessageController.prepareEdit}" value="#{bundle.ListContactMessageEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{contactMessageController.destroy}" value="#{bundle.ListContactMessageDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{contactMessageController.prepareCreate}" value="#{bundle.ListContactMessageCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListContactMessageIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

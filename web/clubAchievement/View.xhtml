@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewClubAchievementTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewClubAchievementLabel_id}"/>
+                    <h:outputText value="#{clubAchievementController.selected.id}" title="#{bundle.ViewClubAchievementTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewClubAchievementLabel_title}"/>
+                    <h:outputText value="#{clubAchievementController.selected.title}" title="#{bundle.ViewClubAchievementTitle_title}"/>
+                    <h:outputText value="#{bundle.ViewClubAchievementLabel_year}"/>
+                    <h:outputText value="#{clubAchievementController.selected.year}" title="#{bundle.ViewClubAchievementTitle_year}"/>
+                    <h:outputText value="#{bundle.ViewClubAchievementLabel_competition}"/>
+                    <h:outputText value="#{clubAchievementController.selected.competition}" title="#{bundle.ViewClubAchievementTitle_competition}"/>
+                    <h:outputText value="#{bundle.ViewClubAchievementLabel_description}"/>
+                    <h:outputText value="#{clubAchievementController.selected.description}" title="#{bundle.ViewClubAchievementTitle_description}"/>
+                    <h:outputText value="#{bundle.ViewClubAchievementLabel_imagePath}"/>
+                    <h:outputText value="#{clubAchievementController.selected.imagePath}" title="#{bundle.ViewClubAchievementTitle_imagePath}"/>
+                    <h:outputText value="#{bundle.ViewClubAchievementLabel_createdAt}"/>
+                    <h:outputText value="#{clubAchievementController.selected.createdAt}" title="#{bundle.ViewClubAchievementTitle_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{clubAchievementController.destroyAndView}" value="#{bundle.ViewClubAchievementDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewClubAchievementEditLink}"/>
+                <br />
+                <h:commandLink action="#{clubAchievementController.prepareCreate}" value="#{bundle.ViewClubAchievementCreateLink}" />
+                <br />
+                <h:commandLink action="#{clubAchievementController.prepareList}" value="#{bundle.ViewClubAchievementShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewClubAchievementIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

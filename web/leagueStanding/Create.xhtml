@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateLeagueStandingTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{leagueStandingController.selected.id}" title="#{bundle.CreateLeagueStandingTitle_id}" required="true" requiredMessage="#{bundle.CreateLeagueStandingRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_teamName}" for="teamName" />
+                    <h:inputText id="teamName" value="#{leagueStandingController.selected.teamName}" title="#{bundle.CreateLeagueStandingTitle_teamName}" required="true" requiredMessage="#{bundle.CreateLeagueStandingRequiredMessage_teamName}"/>
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_played}" for="played" />
+                    <h:inputText id="played" value="#{leagueStandingController.selected.played}" title="#{bundle.CreateLeagueStandingTitle_played}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_won}" for="won" />
+                    <h:inputText id="won" value="#{leagueStandingController.selected.won}" title="#{bundle.CreateLeagueStandingTitle_won}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_drawn}" for="drawn" />
+                    <h:inputText id="drawn" value="#{leagueStandingController.selected.drawn}" title="#{bundle.CreateLeagueStandingTitle_drawn}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_lost}" for="lost" />
+                    <h:inputText id="lost" value="#{leagueStandingController.selected.lost}" title="#{bundle.CreateLeagueStandingTitle_lost}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_goalsFor}" for="goalsFor" />
+                    <h:inputText id="goalsFor" value="#{leagueStandingController.selected.goalsFor}" title="#{bundle.CreateLeagueStandingTitle_goalsFor}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_goalsAgainst}" for="goalsAgainst" />
+                    <h:inputText id="goalsAgainst" value="#{leagueStandingController.selected.goalsAgainst}" title="#{bundle.CreateLeagueStandingTitle_goalsAgainst}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_goalDifference}" for="goalDifference" />
+                    <h:inputText id="goalDifference" value="#{leagueStandingController.selected.goalDifference}" title="#{bundle.CreateLeagueStandingTitle_goalDifference}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_points}" for="points" />
+                    <h:inputText id="points" value="#{leagueStandingController.selected.points}" title="#{bundle.CreateLeagueStandingTitle_points}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_logoPath}" for="logoPath" />
+                    <h:inputText id="logoPath" value="#{leagueStandingController.selected.logoPath}" title="#{bundle.CreateLeagueStandingTitle_logoPath}" />
+                    <h:outputLabel value="#{bundle.CreateLeagueStandingLabel_updatedAt}" for="updatedAt" />
+                    <h:inputText id="updatedAt" value="#{leagueStandingController.selected.updatedAt}" title="#{bundle.CreateLeagueStandingTitle_updatedAt}" required="true" requiredMessage="#{bundle.CreateLeagueStandingRequiredMessage_updatedAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{leagueStandingController.create}" value="#{bundle.CreateLeagueStandingSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{leagueStandingController.prepareList}" value="#{bundle.CreateLeagueStandingShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateLeagueStandingIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

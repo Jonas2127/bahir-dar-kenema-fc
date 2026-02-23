@@ -1,0 +1,127 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="../admin-template.xhtml">
+        
+        <ui:define name="title">Dashboard - Admin Panel</ui:define>
+        <ui:define name="pageTitle">Dashboard</ui:define>
+        
+        <!-- Hide back button on dashboard page -->
+        <ui:define name="backButton"></ui:define>
+        
+        <ui:define name="content">
+            
+            <!-- Stats Cards -->
+            <div class="row" style="margin-bottom: 30px;">
+                <div class="col-4">
+                    <div class="stat-card">
+                        <h3><i class="fa fa-users"></i> Total Players</h3>
+                        <div class="stat-value">#{adminController.players.size()}</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="stat-card">
+                        <h3><i class="fa fa-newspaper-o"></i> News Articles</h3>
+                        <div class="stat-value">#{adminController.newsList.size()}</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="stat-card yellow">
+                        <h3><i class="fa fa-futbol-o"></i> Match Results</h3>
+                        <div class="stat-value">#{adminController.matchResults.size()}</div>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="stat-card">
+                        <h3><i class="fa fa-calendar"></i> Upcoming Matches</h3>
+                        <div class="stat-value">#{adminController.upcomingMatches.size()}</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <!-- Recent Players -->
+                <div class="col-2">
+                    <div class="card">
+                    <h3 style="color: #0047AB; margin-bottom: 20px;">
+                        <i class="fa fa-users"></i> All Players (#{adminController.players.size()})
+                    </h3>
+                    <p:dataTable value="#{adminController.players}" var="player" rows="20"
+                                 styleClass="admin-table" emptyMessage="No players found"
+                                 paginator="true" paginatorPosition="bottom"
+                                 paginatorTemplate="{FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}">
+                        <p:column headerText="#">
+                            #{player.jerseyNumber}
+                        </p:column>
+                        <p:column headerText="Name">
+                            #{player.name}
+                        </p:column>
+                        <p:column headerText="Position">
+                            #{player.position}
+                        </p:column>
+                    </p:dataTable>
+                    <div style="margin-top: 15px;">
+                        <h:link outcome="/admin/players" styleClass="btn btn-outline">
+                            Manage All Players
+                        </h:link>
+                    </div>
+                    </div>
+                </div>
+                
+                <!-- Recent News -->
+                <div class="col-2">
+                    <div class="card">
+                    <h3 style="color: #0047AB; margin-bottom: 20px;">
+                        <i class="fa fa-newspaper-o"></i> Recent News
+                    </h3>
+                    <p:dataTable value="#{adminController.newsList}" var="news" rows="5"
+                                 styleClass="admin-table" emptyMessage="No news found">
+                        <p:column headerText="Title">
+                            #{news.title}
+                        </p:column>
+                        <p:column headerText="Date" style="width: 100px;">
+                            <h:outputText value="#{news.publishDate}">
+                                <f:convertDateTime pattern="MMM dd"/>
+                            </h:outputText>
+                        </p:column>
+                    </p:dataTable>
+                    <div style="margin-top: 15px;">
+                        <h:link outcome="/admin/news" styleClass="btn btn-outline">
+                            View All News
+                        </h:link>
+                    </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Quick Actions -->
+            <div class="card" style="margin-top: 30px;">
+                <h3 style="color: #0047AB; margin-bottom: 20px;">
+                    <i class="fa fa-bolt"></i> Quick Actions
+                </h3>
+                <div>
+                    <h:link outcome="/admin/players" styleClass="btn btn-primary" style="margin-right: 15px; margin-bottom: 10px;">
+                        <i class="fa fa-plus"></i> Add Player
+                    </h:link>
+                    <h:link outcome="/admin/news" styleClass="btn btn-primary" style="margin-right: 15px; margin-bottom: 10px;">
+                        <i class="fa fa-plus"></i> Add News
+                    </h:link>
+                    <h:link outcome="/admin/matches" styleClass="btn btn-primary" style="margin-right: 15px; margin-bottom: 10px;">
+                        <i class="fa fa-plus"></i> Add Match Result
+                    </h:link>
+                    <h:link outcome="/admin/standings" styleClass="btn btn-outline" style="margin-bottom: 10px;">
+                        <i class="fa fa-edit"></i> Update Standings
+                    </h:link>
+                </div>
+            </div>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

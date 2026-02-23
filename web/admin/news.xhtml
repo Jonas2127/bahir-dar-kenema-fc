@@ -1,0 +1,152 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/admin-template.xhtml">
+        
+        <ui:define name="title">Manage News - Admin Panel</ui:define>
+        <ui:define name="pageTitle">Manage News</ui:define>
+        
+        <ui:define name="content">
+            
+            <h:form id="newsForm">
+                <p:messages id="msgs" showDetail="true" closable="true"/>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <p:commandButton value="Add News Article" icon="fa fa-plus"
+                                     actionListener="#{adminController.prepareNewNews}"
+                                     update=":newsDialogForm" oncomplete="PF('newsDlg').show()"
+                                     styleClass="btn btn-primary" process="@this"/>
+                </div>
+                
+                <div class="card">
+                    <p:dataTable id="newsTable" value="#{adminController.newsList}" var="news"
+                                 styleClass="admin-table" paginator="true" rows="10"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+                                 currentPageReportTemplate="Showing {startRecord}-{endRecord} of {totalRecords} articles"
+                                 emptyMessage="No news articles found">
+                        
+                        <p:column headerText="Title">
+                            #{news.title}
+                        </p:column>
+                        
+                        <p:column headerText="Author" style="width: 120px;">
+                            #{news.author}
+                        </p:column>
+                        
+                        <p:column headerText="Date" style="width: 120px;">
+                            <h:outputText value="#{news.publishDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Featured" style="width: 80px; text-align: center;">
+                            <h:outputText value="Yes" rendered="#{news.isFeatured}" style="color: #FFD700; font-weight: bold;"/>
+                            <h:outputText value="No" rendered="#{not news.isFeatured}" style="color: #666;"/>
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width: 150px;">
+                            <p:commandButton icon="fa fa-edit" title="Edit"
+                                             actionListener="#{adminController.setSelectedNews(news)}"
+                                             update=":newsDialogForm" oncomplete="PF('newsDlg').show()"
+                                             styleClass="btn-icon" process="@this"/>
+                            <p:commandButton icon="fa fa-trash" title="Delete"
+                                             action="#{adminController.deleteNews(news)}"
+                                             update=":newsForm:newsTable :newsForm:msgs" 
+                                             styleClass="btn-icon btn-danger" process="@this"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </h:form>
+            
+            <p:dialog id="newsDialog" 
+                      header="#{adminController.selectedNews.id == null ? 'Add News Article' : 'Edit News Article'}"
+                      widgetVar="newsDlg" modal="true" resizable="false" draggable="true"
+                      closable="true" width="500" appendTo="@(body)">
+                
+                <h:form id="newsDialogForm">
+                    <p:messages id="dialogMsgs" showDetail="true" closable="true"/>
+                    
+                    <div style="padding: 8px; max-height: 380px; overflow-y: auto;">
+                        
+                        <div style="margin-bottom: 6px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 2px; font-weight: bold; font-size: 11px;">Title *</label>
+                            <p:inputText value="#{adminController.selectedNews.title}" 
+                                         style="width: 100%; padding: 5px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 3px;"
+                                         required="true" requiredMessage="Title is required"/>
+                        </div>
+                        
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 50%; padding-right: 5px; vertical-align: top;">
+                                    <div style="margin-bottom: 6px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 2px; font-weight: bold; font-size: 11px;">Author</label>
+                                        <p:inputText value="#{adminController.selectedNews.author}" 
+                                                     style="width: 100%; padding: 5px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 3px;"/>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; padding-left: 5px; vertical-align: top;">
+                                    <div style="margin-bottom: 6px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 2px; font-weight: bold; font-size: 11px;">Publish Date</label>
+                                        <p:calendar value="#{adminController.selectedNews.publishDate}" 
+                                                    pattern="yyyy-MM-dd"
+                                                    style="width: 100%;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        <div style="margin-bottom: 6px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 2px; font-weight: bold; font-size: 11px;">Content *</label>
+                            <p:inputTextarea value="#{adminController.selectedNews.content}" 
+                                             style="width: 100%; padding: 5px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 3px;"
+                                             rows="3" required="true" requiredMessage="Content is required"/>
+                        </div>
+                        
+                        <div style="margin-bottom: 6px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 2px; font-weight: bold; font-size: 11px;">Image Path</label>
+                            <p:inputText value="#{adminController.selectedNews.imagePath}" 
+                                         style="width: 100%; padding: 5px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 3px;"/>
+                        </div>
+                        
+                        <div style="margin-bottom: 8px;">
+                            <h:selectBooleanCheckbox value="#{adminController.selectedNews.isFeatured}" style="margin-right: 5px;"/>
+                            <label style="color: #ccc; font-size: 11px;">Featured Article</label>
+                        </div>
+                        
+                        <div style="text-align: right; padding-top: 8px; border-top: 1px solid #333;">
+                            <p:commandButton value="Close" type="button" onclick="PF('newsDlg').hide()"
+                                             style="background: #666; color: white; border: none; padding: 6px 14px; border-radius: 3px; margin-right: 8px; cursor: pointer;"/>
+                            <p:commandButton value="Save" action="#{adminController.saveNews}"
+                                             update=":newsForm:newsTable :newsForm:msgs :newsDialogForm:dialogMsgs" 
+                                             oncomplete="if(!args.validationFailed) PF('newsDlg').hide()"
+                                             style="background: #0047AB; color: white; border: none; padding: 6px 14px; border-radius: 3px; cursor: pointer;"/>
+                        </div>
+                    </div>
+                </h:form>
+            </p:dialog>
+            
+            <style>
+                .btn-icon { padding: 5px 10px; margin-right: 5px; background: #0047AB; color: white; border: none; border-radius: 3px; cursor: pointer; }
+                .btn-icon:hover { background: #003380; }
+                .btn-danger { background: #dc3545; }
+                .btn-danger:hover { background: #c82333; }
+                .ui-dialog { background: #1e2a3a !important; border: 2px solid #0047AB !important; border-radius: 8px !important; }
+                .ui-dialog-titlebar { background: #0047AB !important; color: white !important; padding: 12px 15px !important; }
+                .ui-dialog-title { color: white !important; font-size: 16px !important; font-weight: bold !important; }
+                .ui-dialog-titlebar-close { background: #ff4444 !important; border: none !important; border-radius: 4px !important; width: 24px !important; height: 24px !important; }
+                .ui-dialog-titlebar-close:hover { background: #cc0000 !important; }
+                .ui-dialog-titlebar-close span { color: white !important; }
+                .ui-dialog-content { background: #1e2a3a !important; padding: 15px !important; overflow: auto !important; }
+                .ui-widget-overlay { background: rgba(0,0,0,0.8) !important; }
+            </style>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

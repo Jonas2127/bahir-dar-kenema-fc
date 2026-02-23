@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateTicketOrderTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{ticketOrderController.selected.id}" title="#{bundle.CreateTicketOrderTitle_id}" required="true" requiredMessage="#{bundle.CreateTicketOrderRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_quantity}" for="quantity" />
+                    <h:inputText id="quantity" value="#{ticketOrderController.selected.quantity}" title="#{bundle.CreateTicketOrderTitle_quantity}" required="true" requiredMessage="#{bundle.CreateTicketOrderRequiredMessage_quantity}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_totalPrice}" for="totalPrice" />
+                    <h:inputText id="totalPrice" value="#{ticketOrderController.selected.totalPrice}" title="#{bundle.CreateTicketOrderTitle_totalPrice}" required="true" requiredMessage="#{bundle.CreateTicketOrderRequiredMessage_totalPrice}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_orderDate}" for="orderDate" />
+                    <h:inputText id="orderDate" value="#{ticketOrderController.selected.orderDate}" title="#{bundle.CreateTicketOrderTitle_orderDate}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_bookingReference}" for="bookingReference" />
+                    <h:inputText id="bookingReference" value="#{ticketOrderController.selected.bookingReference}" title="#{bundle.CreateTicketOrderTitle_bookingReference}" required="true" requiredMessage="#{bundle.CreateTicketOrderRequiredMessage_bookingReference}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_status}" for="status" />
+                    <h:inputText id="status" value="#{ticketOrderController.selected.status}" title="#{bundle.CreateTicketOrderTitle_status}" />
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_paymentMethod}" for="paymentMethod" />
+                    <h:inputText id="paymentMethod" value="#{ticketOrderController.selected.paymentMethod}" title="#{bundle.CreateTicketOrderTitle_paymentMethod}" />
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{ticketOrderController.selected.createdAt}" title="#{bundle.CreateTicketOrderTitle_createdAt}" required="true" requiredMessage="#{bundle.CreateTicketOrderRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_userId}" for="userId" />
+                    <h:selectOneMenu id="userId" value="#{ticketOrderController.selected.userId}" title="#{bundle.CreateTicketOrderTitle_userId}" required="true" requiredMessage="#{bundle.CreateTicketOrderRequiredMessage_userId}">
+                        <f:selectItems value="#{siteUserController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_matchId}" for="matchId" />
+                    <h:selectOneMenu id="matchId" value="#{ticketOrderController.selected.matchId}" title="#{bundle.CreateTicketOrderTitle_matchId}" required="true" requiredMessage="#{bundle.CreateTicketOrderRequiredMessage_matchId}">
+                        <f:selectItems value="#{upcomingMatchController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                    <h:outputLabel value="#{bundle.CreateTicketOrderLabel_categoryId}" for="categoryId" />
+                    <h:selectOneMenu id="categoryId" value="#{ticketOrderController.selected.categoryId}" title="#{bundle.CreateTicketOrderTitle_categoryId}" required="true" requiredMessage="#{bundle.CreateTicketOrderRequiredMessage_categoryId}">
+                        <f:selectItems value="#{ticketCategoryController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{ticketOrderController.create}" value="#{bundle.CreateTicketOrderSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{ticketOrderController.prepareList}" value="#{bundle.CreateTicketOrderShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateTicketOrderIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

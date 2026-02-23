@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/admin-template.xhtml">
+        
+        <ui:define name="title">Manage Players - Admin Panel</ui:define>
+        <ui:define name="pageTitle">Manage Players</ui:define>
+        
+        <ui:define name="content">
+            
+            <h:form id="playersForm">
+                <p:messages id="msgs" showDetail="true" closable="true"/>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <p:commandButton value="Add New Player" icon="fa fa-plus"
+                                     actionListener="#{adminController.prepareNewPlayer}"
+                                     update=":playerDialogForm" oncomplete="PF('playerDlg').show()"
+                                     styleClass="btn btn-primary" process="@this"/>
+                </div>
+                
+                <div class="card">
+                    <p:dataTable id="playersTable" value="#{adminController.players}" var="player"
+                                 styleClass="admin-table" paginator="true" rows="20"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink}"
+                                 currentPageReportTemplate="Showing {startRecord}-{endRecord} of {totalRecords} players"
+                                 emptyMessage="No players found">
+                        
+                        <p:column headerText="#" style="width: 50px;">
+                            #{player.jerseyNumber}
+                        </p:column>
+                        
+                        <p:column headerText="Name">
+                            #{player.name}
+                        </p:column>
+                        
+                        <p:column headerText="Position" style="width: 120px;">
+                            #{player.position}
+                        </p:column>
+                        
+                        <p:column headerText="Nationality" style="width: 120px;">
+                            #{player.nationality}
+                        </p:column>
+                        
+                        <p:column headerText="Age" style="width: 60px;">
+                            #{player.age}
+                        </p:column>
+                        
+                        <p:column headerText="Status" style="width: 80px;">
+                            <h:outputText value="Active" rendered="#{player.isActive}" style="color: #28a745; font-weight: bold;"/>
+                            <h:outputText value="Inactive" rendered="#{not player.isActive}" style="color: #dc3545;"/>
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width: 150px;">
+                            <p:commandButton icon="fa fa-edit" title="Edit"
+                                             actionListener="#{adminController.setSelectedPlayer(player)}"
+                                             update=":playerDialogForm" oncomplete="PF('playerDlg').show()"
+                                             styleClass="btn-icon" process="@this"/>
+                            <p:commandButton icon="fa fa-trash" title="Delete"
+                                             action="#{adminController.deletePlayer(player)}"
+                                             update=":playersForm:playersTable :playersForm:msgs" 
+                                             styleClass="btn-icon btn-danger" process="@this"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </h:form>
+            
+            <p:dialog id="playerDialog" 
+                      header="#{adminController.selectedPlayer.id == null ? 'Add New Player' : 'Edit Player'}"
+                      widgetVar="playerDlg" modal="true" resizable="false" draggable="false"
+                      closable="true" width="500" height="520" appendTo="@(body)">
+                
+                <h:form id="playerDialogForm">
+                    <div style="padding: 10px;">
+                        
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold; font-size: 12px;">Name *</label>
+                            <p:inputText value="#{adminController.selectedPlayer.name}" 
+                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                         required="true" requiredMessage="Name is required"/>
+                        </div>
+                        
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 50%; padding-right: 10px; vertical-align: top;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold; font-size: 12px;">Jersey Number *</label>
+                                        <p:inputText value="#{adminController.selectedPlayer.jerseyNumber}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                                     required="true"/>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; padding-left: 10px; vertical-align: top;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold; font-size: 12px;">Position *</label>
+                                        <h:selectOneMenu value="#{adminController.selectedPlayer.position}" 
+                                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;">
+                                            <f:selectItem itemLabel="-- Select --" itemValue=""/>
+                                            <f:selectItem itemLabel="Goalkeeper" itemValue="Goalkeeper"/>
+                                            <f:selectItem itemLabel="Defender" itemValue="Defender"/>
+                                            <f:selectItem itemLabel="Midfielder" itemValue="Midfielder"/>
+                                            <f:selectItem itemLabel="Forward" itemValue="Forward"/>
+                                        </h:selectOneMenu>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-right: 10px; vertical-align: top;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold; font-size: 12px;">Nationality *</label>
+                                        <p:inputText value="#{adminController.selectedPlayer.nationality}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                                     required="true"/>
+                                    </div>
+                                </td>
+                                <td style="padding-left: 10px; vertical-align: top;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold; font-size: 12px;">Date of Birth (YYYY-MM-DD)</label>
+                                        <h:inputText value="#{adminController.selectedPlayer.dateOfBirth}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;">
+                                            <f:convertDateTime pattern="yyyy-MM-dd"/>
+                                        </h:inputText>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-right: 10px; vertical-align: top;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold; font-size: 12px;">Height (cm)</label>
+                                        <p:inputText value="#{adminController.selectedPlayer.height}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                                <td style="padding-left: 10px; vertical-align: top;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold; font-size: 12px;">Weight (kg)</label>
+                                        <p:inputText value="#{adminController.selectedPlayer.weight}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold; font-size: 12px;">Image Path</label>
+                            <p:inputText value="#{adminController.selectedPlayer.imagePath}" 
+                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <h:selectBooleanCheckbox value="#{adminController.selectedPlayer.isActive}" style="margin-right: 8px;"/>
+                            <label style="color: #ccc;">Active Player</label>
+                        </div>
+                        
+                        <div style="text-align: right; padding-top: 10px; border-top: 1px solid #333;">
+                            <p:commandButton value="Close" type="button" onclick="PF('playerDlg').hide()"
+                                             style="background: #666; color: white; border: none; padding: 10px 20px; border-radius: 4px; margin-right: 10px; cursor: pointer;"/>
+                            <p:commandButton value="Save Player" action="#{adminController.savePlayer}"
+                                             update=":playersForm:playersTable :playersForm:msgs" 
+                                             oncomplete="if(!args.validationFailed) PF('playerDlg').hide()"
+                                             styleClass="btn btn-primary"/>
+                        </div>
+                    </div>
+                </h:form>
+            </p:dialog>
+            
+            <style>
+                .btn-icon { padding: 5px 10px; margin-right: 5px; background: #0047AB; color: white; border: none; border-radius: 3px; cursor: pointer; }
+                .btn-icon:hover { background: #003380; }
+                .btn-danger { background: #dc3545; }
+                .btn-danger:hover { background: #c82333; }
+                .ui-dialog { background: #1e2a3a !important; border: 2px solid #0047AB !important; border-radius: 8px !important; }
+                .ui-dialog-titlebar { background: #0047AB !important; color: white !important; padding: 12px 15px !important; }
+                .ui-dialog-title { color: white !important; font-size: 16px !important; font-weight: bold !important; }
+                .ui-dialog-titlebar-close { background: #ff4444 !important; border: none !important; border-radius: 4px !important; width: 24px !important; height: 24px !important; }
+                .ui-dialog-titlebar-close:hover { background: #cc0000 !important; }
+                .ui-dialog-titlebar-close span { color: white !important; }
+                .ui-dialog-content { background: #1e2a3a !important; padding: 15px !important; overflow: auto !important; }
+                .ui-widget-overlay { background: rgba(0,0,0,0.8) !important; }
+            </style>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

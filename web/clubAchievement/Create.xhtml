@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateClubAchievementTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateClubAchievementLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{clubAchievementController.selected.id}" title="#{bundle.CreateClubAchievementTitle_id}" required="true" requiredMessage="#{bundle.CreateClubAchievementRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreateClubAchievementLabel_title}" for="title" />
+                    <h:inputText id="title" value="#{clubAchievementController.selected.title}" title="#{bundle.CreateClubAchievementTitle_title}" required="true" requiredMessage="#{bundle.CreateClubAchievementRequiredMessage_title}"/>
+                    <h:outputLabel value="#{bundle.CreateClubAchievementLabel_year}" for="year" />
+                    <h:inputText id="year" value="#{clubAchievementController.selected.year}" title="#{bundle.CreateClubAchievementTitle_year}" required="true" requiredMessage="#{bundle.CreateClubAchievementRequiredMessage_year}"/>
+                    <h:outputLabel value="#{bundle.CreateClubAchievementLabel_competition}" for="competition" />
+                    <h:inputText id="competition" value="#{clubAchievementController.selected.competition}" title="#{bundle.CreateClubAchievementTitle_competition}" />
+                    <h:outputLabel value="#{bundle.CreateClubAchievementLabel_description}" for="description" />
+                    <h:inputTextarea rows="4" cols="30" id="description" value="#{clubAchievementController.selected.description}" title="#{bundle.CreateClubAchievementTitle_description}" />
+                    <h:outputLabel value="#{bundle.CreateClubAchievementLabel_imagePath}" for="imagePath" />
+                    <h:inputText id="imagePath" value="#{clubAchievementController.selected.imagePath}" title="#{bundle.CreateClubAchievementTitle_imagePath}" />
+                    <h:outputLabel value="#{bundle.CreateClubAchievementLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{clubAchievementController.selected.createdAt}" title="#{bundle.CreateClubAchievementTitle_createdAt}" required="true" requiredMessage="#{bundle.CreateClubAchievementRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{clubAchievementController.create}" value="#{bundle.CreateClubAchievementSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{clubAchievementController.prepareList}" value="#{bundle.CreateClubAchievementShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateClubAchievementIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

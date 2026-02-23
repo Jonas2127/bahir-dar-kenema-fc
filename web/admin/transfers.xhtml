@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/admin-template.xhtml">
+        
+        <ui:define name="title">Manage Transfers - Admin Panel</ui:define>
+        <ui:define name="pageTitle">Transfer News</ui:define>
+        
+        <ui:define name="content">
+            
+            <h:form id="transfersForm">
+                <p:messages id="msgs" showDetail="true" closable="true"/>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <p:commandButton value="Add Transfer" icon="fa fa-plus"
+                                     actionListener="#{adminController.prepareNewTransfer}"
+                                     update=":transferDialogForm" oncomplete="PF('transferDlg').show()"
+                                     styleClass="btn btn-primary" process="@this"/>
+                </div>
+                
+                <div class="card">
+                    <p:dataTable id="transfersTable" value="#{adminController.transfers}" var="transfer"
+                                 styleClass="admin-table" paginator="true" rows="10"
+                                 emptyMessage="No transfer news found">
+                        
+                        <p:column headerText="Player">
+                            #{transfer.playerName}
+                        </p:column>
+                        
+                        <p:column headerText="Position" style="width: 80px;">
+                            #{transfer.position}
+                        </p:column>
+                        
+                        <p:column headerText="Type" style="width: 100px;">
+                            #{transfer.transferType}
+                        </p:column>
+                        
+                        <p:column headerText="From Club">
+                            #{transfer.previousClub}
+                        </p:column>
+                        
+                        <p:column headerText="To Club">
+                            #{transfer.newClub}
+                        </p:column>
+                        
+                        <p:column headerText="Fee" style="width: 100px;">
+                            #{transfer.transferFee}
+                        </p:column>
+                        
+                        <p:column headerText="Date" style="width: 100px;">
+                            <h:outputText value="#{transfer.transferDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Featured" style="width: 80px;">
+                            <h:outputText value="Yes" rendered="#{transfer.isFeatured}" style="color: #28a745; font-weight: bold;"/>
+                            <h:outputText value="No" rendered="#{not transfer.isFeatured}" style="color: #999;"/>
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width: 120px;">
+                            <p:commandButton icon="fa fa-edit" title="Edit"
+                                             actionListener="#{adminController.setSelectedTransfer(transfer)}"
+                                             update=":transferDialogForm" oncomplete="PF('transferDlg').show()"
+                                             styleClass="btn-icon" process="@this"/>
+                            <p:commandButton icon="fa fa-trash" title="Delete"
+                                             action="#{adminController.deleteTransfer(transfer)}"
+                                             update="@form" 
+                                             styleClass="btn-icon btn-danger" process="@this"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </h:form>
+            
+            <!-- Transfer Dialog -->
+            <p:dialog id="transferDialog" header="Transfer News Details" widgetVar="transferDlg" modal="true" 
+                      resizable="false" draggable="false" closable="true" width="520" height="auto" appendTo="@(body)">
+                <h:form id="transferDialogForm">
+                    <p:messages id="dialogMsgs" showDetail="true" closable="true"/>
+                    <div style="padding: 15px;">
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Player Name *</label>
+                            <p:inputText value="#{adminController.selectedTransfer.playerName}" 
+                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                         required="true"/>
+                        </div>
+                        
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 50%; padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Position</label>
+                                        <h:selectOneMenu value="#{adminController.selectedTransfer.position}" 
+                                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;">
+                                            <f:selectItem itemLabel="-- Select --" itemValue=""/>
+                                            <f:selectItem itemLabel="Goalkeeper" itemValue="GK"/>
+                                            <f:selectItem itemLabel="Defender" itemValue="DEF"/>
+                                            <f:selectItem itemLabel="Midfielder" itemValue="MID"/>
+                                            <f:selectItem itemLabel="Forward" itemValue="FWD"/>
+                                        </h:selectOneMenu>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Transfer Type *</label>
+                                        <h:selectOneMenu value="#{adminController.selectedTransfer.transferType}" 
+                                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                                         required="true">
+                                            <f:selectItem itemLabel="-- Select --" itemValue=""/>
+                                            <f:selectItem itemLabel="Signing" itemValue="SIGNING"/>
+                                            <f:selectItem itemLabel="Departure" itemValue="DEPARTURE"/>
+                                            <f:selectItem itemLabel="Loan In" itemValue="LOAN_IN"/>
+                                            <f:selectItem itemLabel="Loan Out" itemValue="LOAN_OUT"/>
+                                        </h:selectOneMenu>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Previous Club</label>
+                                        <p:inputText value="#{adminController.selectedTransfer.previousClub}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                                <td style="padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">New Club</label>
+                                        <p:inputText value="#{adminController.selectedTransfer.newClub}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Transfer Fee (e.g., Free)</label>
+                                        <p:inputText value="#{adminController.selectedTransfer.transferFee}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                                <td style="padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Transfer Date (YYYY-MM-DD)</label>
+                                        <h:inputText value="#{adminController.selectedTransfer.transferDate}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;">
+                                            <f:convertDateTime pattern="yyyy-MM-dd"/>
+                                        </h:inputText>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Description</label>
+                            <h:inputTextarea value="#{adminController.selectedTransfer.description}" 
+                                             style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px; height: 60px;"/>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <h:selectBooleanCheckbox value="#{adminController.selectedTransfer.isFeatured}" style="margin-right: 8px;"/>
+                            <label style="color: #ccc;">Featured Transfer</label>
+                        </div>
+                        
+                        <div style="text-align: right; padding-top: 10px; border-top: 1px solid #333;">
+                            <p:commandButton value="Close" type="button" onclick="PF('transferDlg').hide()"
+                                             style="background: #666; color: white; border: none; padding: 10px 20px; border-radius: 4px; margin-right: 10px;"/>
+                            <p:commandButton value="Save" action="#{adminController.saveTransfer}"
+                                             process="@form"
+                                             update=":transfersForm :transferDialogForm" 
+                                             oncomplete="if(!args.validationFailed) PF('transferDlg').hide()"
+                                             styleClass="btn btn-primary"/>
+                        </div>
+                    </div>
+                </h:form>
+            </p:dialog>
+            
+            <style>
+                .btn-icon { padding: 5px 10px; margin-right: 5px; background: #0047AB; color: white; border: none; border-radius: 3px; cursor: pointer; }
+                .btn-icon:hover { background: #003380; }
+                .btn-danger { background: #dc3545; }
+                .btn-danger:hover { background: #c82333; }
+                .ui-dialog { background: #1e2a3a !important; border: 2px solid #0047AB !important; border-radius: 8px !important; }
+                .ui-dialog-titlebar { background: #0047AB !important; color: white !important; padding: 12px 15px !important; }
+                .ui-dialog-title { color: white !important; font-size: 16px !important; font-weight: bold !important; }
+                .ui-dialog-titlebar-close { background: #ff4444 !important; border: none !important; border-radius: 4px !important; width: 28px !important; height: 28px !important; position: absolute !important; right: 10px !important; top: 10px !important; }
+                .ui-dialog-titlebar-close:hover { background: #cc0000 !important; }
+                .ui-dialog-titlebar-close span { color: white !important; font-size: 16px !important; }
+                .ui-dialog-content { background: #1e2a3a !important; padding: 0 !important; }
+                .ui-widget-overlay { background: rgba(0,0,0,0.8) !important; }
+            </style>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewTicketOrderTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_id}"/>
+                    <h:outputText value="#{ticketOrderController.selected.id}" title="#{bundle.ViewTicketOrderTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_quantity}"/>
+                    <h:outputText value="#{ticketOrderController.selected.quantity}" title="#{bundle.ViewTicketOrderTitle_quantity}"/>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_totalPrice}"/>
+                    <h:outputText value="#{ticketOrderController.selected.totalPrice}" title="#{bundle.ViewTicketOrderTitle_totalPrice}"/>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_orderDate}"/>
+                    <h:outputText value="#{ticketOrderController.selected.orderDate}" title="#{bundle.ViewTicketOrderTitle_orderDate}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_bookingReference}"/>
+                    <h:outputText value="#{ticketOrderController.selected.bookingReference}" title="#{bundle.ViewTicketOrderTitle_bookingReference}"/>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_status}"/>
+                    <h:outputText value="#{ticketOrderController.selected.status}" title="#{bundle.ViewTicketOrderTitle_status}"/>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_paymentMethod}"/>
+                    <h:outputText value="#{ticketOrderController.selected.paymentMethod}" title="#{bundle.ViewTicketOrderTitle_paymentMethod}"/>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_createdAt}"/>
+                    <h:outputText value="#{ticketOrderController.selected.createdAt}" title="#{bundle.ViewTicketOrderTitle_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_userId}"/>
+                    <h:outputText value="#{ticketOrderController.selected.userId}" title="#{bundle.ViewTicketOrderTitle_userId}"/>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_matchId}"/>
+                    <h:outputText value="#{ticketOrderController.selected.matchId}" title="#{bundle.ViewTicketOrderTitle_matchId}"/>
+                    <h:outputText value="#{bundle.ViewTicketOrderLabel_categoryId}"/>
+                    <h:outputText value="#{ticketOrderController.selected.categoryId}" title="#{bundle.ViewTicketOrderTitle_categoryId}"/>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{ticketOrderController.destroyAndView}" value="#{bundle.ViewTicketOrderDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewTicketOrderEditLink}"/>
+                <br />
+                <h:commandLink action="#{ticketOrderController.prepareCreate}" value="#{bundle.ViewTicketOrderCreateLink}" />
+                <br />
+                <h:commandLink action="#{ticketOrderController.prepareList}" value="#{bundle.ViewTicketOrderShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewTicketOrderIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

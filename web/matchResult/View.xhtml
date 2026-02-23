@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewMatchResultTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_id}"/>
+                    <h:outputText value="#{matchResultController.selected.id}" title="#{bundle.ViewMatchResultTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_opponent}"/>
+                    <h:outputText value="#{matchResultController.selected.opponent}" title="#{bundle.ViewMatchResultTitle_opponent}"/>
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_matchDate}"/>
+                    <h:outputText value="#{matchResultController.selected.matchDate}" title="#{bundle.ViewMatchResultTitle_matchDate}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_homeScore}"/>
+                    <h:outputText value="#{matchResultController.selected.homeScore}" title="#{bundle.ViewMatchResultTitle_homeScore}"/>
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_awayScore}"/>
+                    <h:outputText value="#{matchResultController.selected.awayScore}" title="#{bundle.ViewMatchResultTitle_awayScore}"/>
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_venue}"/>
+                    <h:outputText value="#{matchResultController.selected.venue}" title="#{bundle.ViewMatchResultTitle_venue}"/>
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_competition}"/>
+                    <h:outputText value="#{matchResultController.selected.competition}" title="#{bundle.ViewMatchResultTitle_competition}"/>
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_isHomeGame}"/>
+                    <h:outputText value="#{matchResultController.selected.isHomeGame}" title="#{bundle.ViewMatchResultTitle_isHomeGame}"/>
+                    <h:outputText value="#{bundle.ViewMatchResultLabel_createdAt}"/>
+                    <h:outputText value="#{matchResultController.selected.createdAt}" title="#{bundle.ViewMatchResultTitle_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{matchResultController.destroyAndView}" value="#{bundle.ViewMatchResultDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewMatchResultEditLink}"/>
+                <br />
+                <h:commandLink action="#{matchResultController.prepareCreate}" value="#{bundle.ViewMatchResultCreateLink}" />
+                <br />
+                <h:commandLink action="#{matchResultController.prepareList}" value="#{bundle.ViewMatchResultShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewMatchResultIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

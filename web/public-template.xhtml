@@ -1,0 +1,85 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <h:head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>
+            <ui:insert name="title">Bahir Dar Kenema FC - The Waves of Tana</ui:insert>
+        </title>
+        
+        <!-- CSS -->
+        <h:outputStylesheet library="css" name="style.css"/>
+        
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+        
+        <!-- Favicon -->
+        <link rel="icon" type="image/png" href="#{request.contextPath}/resources/images/favicon.png"/>
+    </h:head>
+    
+    <h:body>
+        <div class="page-wrapper">
+            
+            <!-- HEADER (Simple version for public pages) -->
+            <header class="main-header">
+                <div class="header-container">
+                    <!-- Logo -->
+                    <div class="logo-section">
+                        <h:link outcome="/login">
+                            <h:graphicImage library="images" name="logo.png" alt="Bahir Dar Kenema FC" styleClass="club-logo"/>
+                        </h:link>
+                        <div class="club-name">
+                            <h1>Bahir Dar Kenema FC</h1>
+                            <span class="slogan">The Waves of Tana</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Simple Navigation for public pages -->
+                    <nav class="main-nav">
+                        <ul class="nav-menu">
+                            <li><h:link outcome="/login" styleClass="nav-link">Login</h:link></li>
+                            <li><h:link outcome="/register" styleClass="nav-link">Register</h:link></li>
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+            
+            <!-- MAIN CONTENT -->
+            <main class="main-content">
+                <ui:insert name="content">
+                    <!-- Page content goes here -->
+                </ui:insert>
+            </main>
+            
+            <!-- FOOTER (Simple version) -->
+            <footer class="main-footer">
+                <div class="footer-container">
+                    <div class="footer-section">
+                        <h3>About the Club</h3>
+                        <p>Bahir Dar Kenema FC, known as "The Waves of Tana", is a professional football club based in Bahir Dar, Ethiopia. Founded in 1962, we compete in the Ethiopian Premier League.</p>
+                    </div>
+                </div>
+                
+                <!-- Copyright -->
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Bahir Dar Kenema FC. All Rights Reserved.</p>
+                    <p style="margin-top: 5px; font-size: 0.85em; color: #999999;">
+                        Developed by: 3rd Year Data Science Students
+                    </p>
+                </div>
+            </footer>
+            
+        </div>
+        
+        <!-- PrimeFaces Growl for messages -->
+        <p:growl id="growl" showDetail="true" life="3000"/>
+        
+    </h:body>
+</html>

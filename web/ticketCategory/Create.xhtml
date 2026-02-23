@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateTicketCategoryTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateTicketCategoryLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{ticketCategoryController.selected.id}" title="#{bundle.CreateTicketCategoryTitle_id}" required="true" requiredMessage="#{bundle.CreateTicketCategoryRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketCategoryLabel_categoryName}" for="categoryName" />
+                    <h:inputText id="categoryName" value="#{ticketCategoryController.selected.categoryName}" title="#{bundle.CreateTicketCategoryTitle_categoryName}" required="true" requiredMessage="#{bundle.CreateTicketCategoryRequiredMessage_categoryName}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketCategoryLabel_price}" for="price" />
+                    <h:inputText id="price" value="#{ticketCategoryController.selected.price}" title="#{bundle.CreateTicketCategoryTitle_price}" required="true" requiredMessage="#{bundle.CreateTicketCategoryRequiredMessage_price}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketCategoryLabel_totalSeats}" for="totalSeats" />
+                    <h:inputText id="totalSeats" value="#{ticketCategoryController.selected.totalSeats}" title="#{bundle.CreateTicketCategoryTitle_totalSeats}" required="true" requiredMessage="#{bundle.CreateTicketCategoryRequiredMessage_totalSeats}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketCategoryLabel_availableSeats}" for="availableSeats" />
+                    <h:inputText id="availableSeats" value="#{ticketCategoryController.selected.availableSeats}" title="#{bundle.CreateTicketCategoryTitle_availableSeats}" required="true" requiredMessage="#{bundle.CreateTicketCategoryRequiredMessage_availableSeats}"/>
+                    <h:outputLabel value="#{bundle.CreateTicketCategoryLabel_description}" for="description" />
+                    <h:inputText id="description" value="#{ticketCategoryController.selected.description}" title="#{bundle.CreateTicketCategoryTitle_description}" />
+                    <h:outputLabel value="#{bundle.CreateTicketCategoryLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{ticketCategoryController.selected.createdAt}" title="#{bundle.CreateTicketCategoryTitle_createdAt}" required="true" requiredMessage="#{bundle.CreateTicketCategoryRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateTicketCategoryLabel_matchId}" for="matchId" />
+                    <h:selectOneMenu id="matchId" value="#{ticketCategoryController.selected.matchId}" title="#{bundle.CreateTicketCategoryTitle_matchId}" required="true" requiredMessage="#{bundle.CreateTicketCategoryRequiredMessage_matchId}">
+                        <f:selectItems value="#{upcomingMatchController.itemsAvailableSelectOne}"/>
+                    </h:selectOneMenu>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{ticketCategoryController.create}" value="#{bundle.CreateTicketCategorySaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{ticketCategoryController.prepareList}" value="#{bundle.CreateTicketCategoryShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateTicketCategoryIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

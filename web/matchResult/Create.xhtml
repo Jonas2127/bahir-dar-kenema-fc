@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateMatchResultTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{matchResultController.selected.id}" title="#{bundle.CreateMatchResultTitle_id}" required="true" requiredMessage="#{bundle.CreateMatchResultRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_opponent}" for="opponent" />
+                    <h:inputText id="opponent" value="#{matchResultController.selected.opponent}" title="#{bundle.CreateMatchResultTitle_opponent}" required="true" requiredMessage="#{bundle.CreateMatchResultRequiredMessage_opponent}"/>
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_matchDate}" for="matchDate" />
+                    <h:inputText id="matchDate" value="#{matchResultController.selected.matchDate}" title="#{bundle.CreateMatchResultTitle_matchDate}" required="true" requiredMessage="#{bundle.CreateMatchResultRequiredMessage_matchDate}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_homeScore}" for="homeScore" />
+                    <h:inputText id="homeScore" value="#{matchResultController.selected.homeScore}" title="#{bundle.CreateMatchResultTitle_homeScore}" required="true" requiredMessage="#{bundle.CreateMatchResultRequiredMessage_homeScore}"/>
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_awayScore}" for="awayScore" />
+                    <h:inputText id="awayScore" value="#{matchResultController.selected.awayScore}" title="#{bundle.CreateMatchResultTitle_awayScore}" required="true" requiredMessage="#{bundle.CreateMatchResultRequiredMessage_awayScore}"/>
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_venue}" for="venue" />
+                    <h:inputText id="venue" value="#{matchResultController.selected.venue}" title="#{bundle.CreateMatchResultTitle_venue}" />
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_competition}" for="competition" />
+                    <h:inputText id="competition" value="#{matchResultController.selected.competition}" title="#{bundle.CreateMatchResultTitle_competition}" />
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_isHomeGame}" for="isHomeGame" />
+                    <h:inputText id="isHomeGame" value="#{matchResultController.selected.isHomeGame}" title="#{bundle.CreateMatchResultTitle_isHomeGame}" />
+                    <h:outputLabel value="#{bundle.CreateMatchResultLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{matchResultController.selected.createdAt}" title="#{bundle.CreateMatchResultTitle_createdAt}" required="true" requiredMessage="#{bundle.CreateMatchResultRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{matchResultController.create}" value="#{bundle.CreateMatchResultSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{matchResultController.prepareList}" value="#{bundle.CreateMatchResultShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateMatchResultIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

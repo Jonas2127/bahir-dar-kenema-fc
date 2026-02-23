@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListLeagueStandingTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListLeagueStandingEmpty}" rendered="#{leagueStandingController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{leagueStandingController.items.rowCount > 0}">
+                    <h:outputText value="#{leagueStandingController.pagination.pageFirstItem + 1}..#{leagueStandingController.pagination.pageLastItem + 1}/#{leagueStandingController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{leagueStandingController.previous}" value="#{bundle.Previous} #{leagueStandingController.pagination.pageSize}" rendered="#{leagueStandingController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{leagueStandingController.next}" value="#{bundle.Next} #{leagueStandingController.pagination.pageSize}" rendered="#{leagueStandingController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{leagueStandingController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_id}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.id}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_teamName}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.teamName}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_played}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.played}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_won}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.won}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_drawn}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.drawn}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_lost}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.lost}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_goalsFor}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.goalsFor}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_goalsAgainst}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.goalsAgainst}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_goalDifference}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.goalDifference}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_points}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.points}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_logoPath}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.logoPath}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListLeagueStandingTitle_updatedAt}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.updatedAt}">
+                                <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{leagueStandingController.prepareView}" value="#{bundle.ListLeagueStandingViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{leagueStandingController.prepareEdit}" value="#{bundle.ListLeagueStandingEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{leagueStandingController.destroy}" value="#{bundle.ListLeagueStandingDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{leagueStandingController.prepareCreate}" value="#{bundle.ListLeagueStandingCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListLeagueStandingIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewContactMessageTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewContactMessageLabel_id}"/>
+                    <h:outputText value="#{contactMessageController.selected.id}" title="#{bundle.ViewContactMessageTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewContactMessageLabel_senderName}"/>
+                    <h:outputText value="#{contactMessageController.selected.senderName}" title="#{bundle.ViewContactMessageTitle_senderName}"/>
+                    <h:outputText value="#{bundle.ViewContactMessageLabel_senderEmail}"/>
+                    <h:outputText value="#{contactMessageController.selected.senderEmail}" title="#{bundle.ViewContactMessageTitle_senderEmail}"/>
+                    <h:outputText value="#{bundle.ViewContactMessageLabel_subject}"/>
+                    <h:outputText value="#{contactMessageController.selected.subject}" title="#{bundle.ViewContactMessageTitle_subject}"/>
+                    <h:outputText value="#{bundle.ViewContactMessageLabel_message}"/>
+                    <h:outputText value="#{contactMessageController.selected.message}" title="#{bundle.ViewContactMessageTitle_message}"/>
+                    <h:outputText value="#{bundle.ViewContactMessageLabel_isRead}"/>
+                    <h:outputText value="#{contactMessageController.selected.isRead}" title="#{bundle.ViewContactMessageTitle_isRead}"/>
+                    <h:outputText value="#{bundle.ViewContactMessageLabel_createdAt}"/>
+                    <h:outputText value="#{contactMessageController.selected.createdAt}" title="#{bundle.ViewContactMessageTitle_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{contactMessageController.destroyAndView}" value="#{bundle.ViewContactMessageDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewContactMessageEditLink}"/>
+                <br />
+                <h:commandLink action="#{contactMessageController.prepareCreate}" value="#{bundle.ViewContactMessageCreateLink}" />
+                <br />
+                <h:commandLink action="#{contactMessageController.prepareList}" value="#{bundle.ViewContactMessageShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewContactMessageIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewLeagueStandingTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_id}"/>
+                    <h:outputText value="#{leagueStandingController.selected.id}" title="#{bundle.ViewLeagueStandingTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_teamName}"/>
+                    <h:outputText value="#{leagueStandingController.selected.teamName}" title="#{bundle.ViewLeagueStandingTitle_teamName}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_played}"/>
+                    <h:outputText value="#{leagueStandingController.selected.played}" title="#{bundle.ViewLeagueStandingTitle_played}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_won}"/>
+                    <h:outputText value="#{leagueStandingController.selected.won}" title="#{bundle.ViewLeagueStandingTitle_won}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_drawn}"/>
+                    <h:outputText value="#{leagueStandingController.selected.drawn}" title="#{bundle.ViewLeagueStandingTitle_drawn}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_lost}"/>
+                    <h:outputText value="#{leagueStandingController.selected.lost}" title="#{bundle.ViewLeagueStandingTitle_lost}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_goalsFor}"/>
+                    <h:outputText value="#{leagueStandingController.selected.goalsFor}" title="#{bundle.ViewLeagueStandingTitle_goalsFor}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_goalsAgainst}"/>
+                    <h:outputText value="#{leagueStandingController.selected.goalsAgainst}" title="#{bundle.ViewLeagueStandingTitle_goalsAgainst}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_goalDifference}"/>
+                    <h:outputText value="#{leagueStandingController.selected.goalDifference}" title="#{bundle.ViewLeagueStandingTitle_goalDifference}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_points}"/>
+                    <h:outputText value="#{leagueStandingController.selected.points}" title="#{bundle.ViewLeagueStandingTitle_points}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_logoPath}"/>
+                    <h:outputText value="#{leagueStandingController.selected.logoPath}" title="#{bundle.ViewLeagueStandingTitle_logoPath}"/>
+                    <h:outputText value="#{bundle.ViewLeagueStandingLabel_updatedAt}"/>
+                    <h:outputText value="#{leagueStandingController.selected.updatedAt}" title="#{bundle.ViewLeagueStandingTitle_updatedAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{leagueStandingController.destroyAndView}" value="#{bundle.ViewLeagueStandingDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewLeagueStandingEditLink}"/>
+                <br />
+                <h:commandLink action="#{leagueStandingController.prepareCreate}" value="#{bundle.ViewLeagueStandingCreateLink}" />
+                <br />
+                <h:commandLink action="#{leagueStandingController.prepareList}" value="#{bundle.ViewLeagueStandingShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewLeagueStandingIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

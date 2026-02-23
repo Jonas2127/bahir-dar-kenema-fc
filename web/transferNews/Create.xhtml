@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateTransferNewsTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{transferNewsController.selected.id}" title="#{bundle.CreateTransferNewsTitle_id}" required="true" requiredMessage="#{bundle.CreateTransferNewsRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_playerName}" for="playerName" />
+                    <h:inputText id="playerName" value="#{transferNewsController.selected.playerName}" title="#{bundle.CreateTransferNewsTitle_playerName}" required="true" requiredMessage="#{bundle.CreateTransferNewsRequiredMessage_playerName}"/>
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_previousClub}" for="previousClub" />
+                    <h:inputText id="previousClub" value="#{transferNewsController.selected.previousClub}" title="#{bundle.CreateTransferNewsTitle_previousClub}" />
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_newClub}" for="newClub" />
+                    <h:inputText id="newClub" value="#{transferNewsController.selected.newClub}" title="#{bundle.CreateTransferNewsTitle_newClub}" />
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_transferType}" for="transferType" />
+                    <h:inputText id="transferType" value="#{transferNewsController.selected.transferType}" title="#{bundle.CreateTransferNewsTitle_transferType}" required="true" requiredMessage="#{bundle.CreateTransferNewsRequiredMessage_transferType}"/>
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_transferFee}" for="transferFee" />
+                    <h:inputText id="transferFee" value="#{transferNewsController.selected.transferFee}" title="#{bundle.CreateTransferNewsTitle_transferFee}" />
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_transferDate}" for="transferDate" />
+                    <h:inputText id="transferDate" value="#{transferNewsController.selected.transferDate}" title="#{bundle.CreateTransferNewsTitle_transferDate}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_description}" for="description" />
+                    <h:inputTextarea rows="4" cols="30" id="description" value="#{transferNewsController.selected.description}" title="#{bundle.CreateTransferNewsTitle_description}" />
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_imagePath}" for="imagePath" />
+                    <h:inputText id="imagePath" value="#{transferNewsController.selected.imagePath}" title="#{bundle.CreateTransferNewsTitle_imagePath}" />
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_isFeatured}" for="isFeatured" />
+                    <h:inputText id="isFeatured" value="#{transferNewsController.selected.isFeatured}" title="#{bundle.CreateTransferNewsTitle_isFeatured}" />
+                    <h:outputLabel value="#{bundle.CreateTransferNewsLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{transferNewsController.selected.createdAt}" title="#{bundle.CreateTransferNewsTitle_createdAt}" required="true" requiredMessage="#{bundle.CreateTransferNewsRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{transferNewsController.create}" value="#{bundle.CreateTransferNewsSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{transferNewsController.prepareList}" value="#{bundle.CreateTransferNewsShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateTransferNewsIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

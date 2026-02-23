@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewSiteUserTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_id}"/>
+                    <h:outputText value="#{siteUserController.selected.id}" title="#{bundle.ViewSiteUserTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_fullName}"/>
+                    <h:outputText value="#{siteUserController.selected.fullName}" title="#{bundle.ViewSiteUserTitle_fullName}"/>
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_email}"/>
+                    <h:outputText value="#{siteUserController.selected.email}" title="#{bundle.ViewSiteUserTitle_email}"/>
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_passwordHash}"/>
+                    <h:outputText value="#{siteUserController.selected.passwordHash}" title="#{bundle.ViewSiteUserTitle_passwordHash}"/>
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_phone}"/>
+                    <h:outputText value="#{siteUserController.selected.phone}" title="#{bundle.ViewSiteUserTitle_phone}"/>
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_registrationDate}"/>
+                    <h:outputText value="#{siteUserController.selected.registrationDate}" title="#{bundle.ViewSiteUserTitle_registrationDate}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_isActive}"/>
+                    <h:outputText value="#{siteUserController.selected.isActive}" title="#{bundle.ViewSiteUserTitle_isActive}"/>
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_lastLogin}"/>
+                    <h:outputText value="#{siteUserController.selected.lastLogin}" title="#{bundle.ViewSiteUserTitle_lastLogin}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewSiteUserLabel_createdAt}"/>
+                    <h:outputText value="#{siteUserController.selected.createdAt}" title="#{bundle.ViewSiteUserTitle_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{siteUserController.destroyAndView}" value="#{bundle.ViewSiteUserDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewSiteUserEditLink}"/>
+                <br />
+                <h:commandLink action="#{siteUserController.prepareCreate}" value="#{bundle.ViewSiteUserCreateLink}" />
+                <br />
+                <h:commandLink action="#{siteUserController.prepareList}" value="#{bundle.ViewSiteUserShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewSiteUserIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

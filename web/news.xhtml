@@ -1,0 +1,61 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/template.xhtml">
+        
+        <ui:define name="title">News - Bahir Dar Kenema FC</ui:define>
+        
+        <ui:define name="content">
+            
+            <div class="container">
+                <section class="section">
+                    <h1 class="section-title">Club News</h1>
+                    
+                    <div class="row">
+                        <ui:repeat value="#{newsController.allNews}" var="news">
+                            <div class="col-3">
+                            <div class="card news-card">
+                                <!-- Show actual image if imagePath exists, otherwise show default -->
+                                <h:graphicImage library="images" name="#{empty news.imagePath ? 'default-news.jpg' : news.imagePath}" 
+                                                styleClass="news-image" alt="#{news.title}"/>
+                                <div class="news-content">
+                                    <p class="news-date">
+                                        <h:outputText value="#{news.publishDate}">
+                                            <f:convertDateTime pattern="MMMM d, yyyy"/>
+                                        </h:outputText>
+                                        <span style="margin-left: 10px; color: #0047AB;">
+                                            By #{news.author}
+                                        </span>
+                                    </p>
+                                    <h3 class="news-title">#{news.title}</h3>
+                                    <p class="news-excerpt">#{news.excerpt}</p>
+                                    <h:outputLink value="news-detail.xhtml" styleClass="read-more">
+                                        <f:param name="id" value="#{news.id}"/>
+                                        Read More
+                                    </h:outputLink>
+                                </div>
+                            </div>
+                            </div>
+                        </ui:repeat>
+                    </div>
+                    
+                    <!-- Show message if no news -->
+                    <h:panelGroup rendered="#{empty newsController.allNews}">
+                        <p style="text-align: center; color: #666666; padding: 40px;">
+                            No news articles available at this time.
+                        </p>
+                    </h:panelGroup>
+                    
+                </section>
+            </div>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

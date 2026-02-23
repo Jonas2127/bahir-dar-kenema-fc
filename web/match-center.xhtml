@@ -1,0 +1,144 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/template.xhtml">
+        
+        <ui:define name="title">Match Center - Bahir Dar Kenema FC</ui:define>
+        
+        <ui:define name="content">
+            
+            <div class="container">
+                
+                <!-- League Standings -->
+                <section class="section">
+                    <h1 class="section-title">Ethiopian Premier League Table</h1>
+                    
+                    <p:dataTable value="#{leagueStandingController.standings}" var="team"
+                                 styleClass="ui-datatable league-table" rowIndexVar="idx">
+                        
+                        <p:column headerText="Pos" styleClass="position-col">
+                            #{idx + 1}
+                        </p:column>
+                        
+                        <p:column headerText="Team" styleClass="team-col">
+                            #{team.teamName}
+                        </p:column>
+                        
+                        <p:column headerText="P" styleClass="stat-col">
+                            #{team.played}
+                        </p:column>
+                        
+                        <p:column headerText="W" styleClass="stat-col">
+                            #{team.won}
+                        </p:column>
+                        
+                        <p:column headerText="D" styleClass="stat-col">
+                            #{team.drawn}
+                        </p:column>
+                        
+                        <p:column headerText="L" styleClass="stat-col">
+                            #{team.lost}
+                        </p:column>
+                        
+                        <p:column headerText="GF" styleClass="stat-col">
+                            #{team.goalsFor}
+                        </p:column>
+                        
+                        <p:column headerText="GA" styleClass="stat-col">
+                            #{team.goalsAgainst}
+                        </p:column>
+                        
+                        <p:column headerText="GD" styleClass="stat-col">
+                            #{team.goalDifference}
+                        </p:column>
+                        
+                        <p:column headerText="Pts" styleClass="points-col">
+                            #{team.points}
+                        </p:column>
+                        
+                    </p:dataTable>
+                </section>
+                
+                <div class="row">
+                    
+                    <!-- Recent Results -->
+                    <div class="col-2">
+                    <section class="section">
+                        <h2 class="section-title">Recent Results</h2>
+                        
+                        <p:dataTable value="#{matchResultController.recentResults}" var="match"
+                                     styleClass="ui-datatable">
+                            
+                            <p:column headerText="Date" style="width: 100px;">
+                                <h:outputText value="#{match.matchDate}">
+                                    <f:convertDateTime pattern="MMM d, yyyy"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <p:column headerText="Opponent">
+                                #{match.opponent}
+                            </p:column>
+                            
+                            <p:column headerText="Result" style="width: 80px; text-align: center;">
+                                <span class="result-badge #{match.resultClass}">
+                                    #{match.scoreDisplay}
+                                </span>
+                            </p:column>
+                            
+                            <p:column headerText="Venue">
+                                #{match.venue}
+                            </p:column>
+                            
+                        </p:dataTable>
+                    </section>
+                    </div>
+                    
+                    <!-- Upcoming Fixtures -->
+                    <div class="col-2">
+                    <section class="section">
+                        <h2 class="section-title">Upcoming Fixtures</h2>
+                        
+                        <p:dataTable value="#{upcomingMatchController.upcomingMatches}" var="fixture"
+                                     styleClass="ui-datatable">
+                            
+                            <p:column headerText="Date">
+                                <h:outputText value="#{fixture.matchDate}">
+                                    <f:convertDateTime pattern="MMM d, yyyy - HH:mm"/>
+                                </h:outputText>
+                            </p:column>
+                            
+                            <p:column headerText="Opponent">
+                                #{fixture.opponent}
+                            </p:column>
+                            
+                            <p:column headerText="Venue">
+                                #{fixture.venue}
+                            </p:column>
+                            
+                            <p:column headerText="Tickets" style="width: 100px;">
+                                <h:outputLink value="tickets.xhtml" styleClass="btn btn-primary" style="padding: 5px 10px; font-size: 0.8rem;"
+                                        rendered="#{fixture.ticketAvailable}">
+                                    <f:param name="matchId" value="#{fixture.id}"/>
+                                    Buy
+                                </h:outputLink>
+                                <h:outputText value="Away" rendered="#{!fixture.ticketAvailable}" style="color: #666666;"/>
+                            </p:column>
+                            
+                        </p:dataTable>
+                    </section>
+                    </div>
+                    
+                </div>
+                
+            </div>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

@@ -1,0 +1,276 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/admin-template.xhtml">
+        
+        <ui:define name="title">Manage Matches - Admin Panel</ui:define>
+        <ui:define name="pageTitle">Manage Matches</ui:define>
+        
+        <ui:define name="content">
+            
+            <!-- MATCH RESULTS SECTION -->
+            <h:form id="resultsForm">
+                <p:messages id="resultsMsgs" showDetail="true" closable="true"/>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <h3 style="color: #0047AB; margin-bottom: 15px;">Match Results</h3>
+                    <p:commandButton value="Add Match Result" icon="fa fa-plus"
+                                     actionListener="#{adminController.prepareNewMatchResult}"
+                                     update=":resultDialogForm" oncomplete="PF('resultDlg').show()"
+                                     styleClass="btn btn-primary" process="@this"/>
+                </div>
+                
+                <div class="card" style="margin-bottom: 30px;">
+                    <p:dataTable id="resultsTable" value="#{adminController.matchResults}" var="result"
+                                 styleClass="admin-table" paginator="true" rows="10"
+                                 emptyMessage="No match results found">
+                        
+                        <p:column headerText="Date" style="width: 100px;">
+                            <h:outputText value="#{result.matchDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Opponent">
+                            #{result.opponent}
+                        </p:column>
+                        
+                        <p:column headerText="Score" style="width: 100px; text-align: center;">
+                            <span style="font-weight: bold; font-size: 1.1rem;">
+                                #{result.homeScore} - #{result.awayScore}
+                            </span>
+                        </p:column>
+                        
+                        <p:column headerText="Venue" style="width: 80px;">
+                            #{result.isHomeGame ? 'Home' : 'Away'}
+                        </p:column>
+                        
+                        <p:column headerText="Competition" style="width: 150px;">
+                            #{result.competition}
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width: 120px;">
+                            <p:commandButton icon="fa fa-edit" title="Edit"
+                                             actionListener="#{adminController.setSelectedMatchResult(result)}"
+                                             update=":resultDialogForm" oncomplete="PF('resultDlg').show()"
+                                             styleClass="btn-icon" process="@this"/>
+                            <p:commandButton icon="fa fa-trash" title="Delete"
+                                             action="#{adminController.deleteMatchResult(result)}"
+                                             update="@form" 
+                                             styleClass="btn-icon btn-danger" process="@this"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </h:form>
+            
+            <!-- UPCOMING FIXTURES SECTION -->
+            <h:form id="fixturesForm">
+                <p:messages id="fixturesMsgs" showDetail="true" closable="true"/>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <h3 style="color: #0047AB; margin-bottom: 15px;">Upcoming Fixtures</h3>
+                    <p:commandButton value="Add Fixture" icon="fa fa-plus"
+                                     actionListener="#{adminController.prepareNewUpcomingMatch}"
+                                     update=":fixtureDialogForm" oncomplete="PF('fixtureDlg').show()"
+                                     styleClass="btn btn-primary" process="@this"/>
+                </div>
+                
+                <div class="card">
+                    <p:dataTable id="fixturesTable" value="#{adminController.upcomingMatches}" var="fixture"
+                                 styleClass="admin-table" paginator="true" rows="10"
+                                 emptyMessage="No upcoming fixtures">
+                        
+                        <p:column headerText="Date/Time">
+                            <h:outputText value="#{fixture.matchDate}">
+                                <f:convertDateTime pattern="MMM dd, yyyy HH:mm"/>
+                            </h:outputText>
+                        </p:column>
+                        
+                        <p:column headerText="Opponent">
+                            #{fixture.opponent}
+                        </p:column>
+                        
+                        <p:column headerText="Venue">
+                            #{fixture.venue}
+                        </p:column>
+                        
+                        <p:column headerText="Competition">
+                            #{fixture.competition}
+                        </p:column>
+                        
+                        <p:column headerText="Tickets" style="width: 80px;">
+                            <h:outputText value="Available" rendered="#{fixture.ticketAvailable}" style="color: #28a745; font-weight: bold;"/>
+                            <h:outputText value="Sold Out" rendered="#{not fixture.ticketAvailable}" style="color: #dc3545;"/>
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width: 120px;">
+                            <p:commandButton icon="fa fa-edit" title="Edit"
+                                             actionListener="#{adminController.setSelectedUpcomingMatch(fixture)}"
+                                             update=":fixtureDialogForm" oncomplete="PF('fixtureDlg').show()"
+                                             styleClass="btn-icon" process="@this"/>
+                            <p:commandButton icon="fa fa-trash" title="Delete"
+                                             action="#{adminController.deleteUpcomingMatch(fixture)}"
+                                             update="@form" 
+                                             styleClass="btn-icon btn-danger" process="@this"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+            </h:form>
+            
+            <!-- Match Result Dialog -->
+            <p:dialog id="resultDialog" header="Match Result" widgetVar="resultDlg" modal="true" 
+                      resizable="false" draggable="false" closable="true" width="500" height="480" appendTo="@(body)">
+                <h:form id="resultDialogForm">
+                    <div style="padding: 15px;">
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Opponent *</label>
+                            <p:inputText value="#{adminController.selectedMatchResult.opponent}" 
+                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                         required="true"/>
+                        </div>
+                        
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 50%; padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Home Score *</label>
+                                        <p:inputText value="#{adminController.selectedMatchResult.homeScore}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                                     required="true"/>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Away Score *</label>
+                                        <p:inputText value="#{adminController.selectedMatchResult.awayScore}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                                     required="true"/>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Match Date (YYYY-MM-DD) *</label>
+                                        <h:inputText value="#{adminController.selectedMatchResult.matchDate}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                                     required="true">
+                                            <f:convertDateTime pattern="yyyy-MM-dd"/>
+                                        </h:inputText>
+                                    </div>
+                                </td>
+                                <td style="padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Competition</label>
+                                        <p:inputText value="#{adminController.selectedMatchResult.competition}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Venue</label>
+                            <p:inputText value="#{adminController.selectedMatchResult.venue}" 
+                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <h:selectBooleanCheckbox value="#{adminController.selectedMatchResult.isHomeGame}" style="margin-right: 8px;"/>
+                            <label style="color: #ccc;">Home Game</label>
+                        </div>
+                        
+                        <div style="text-align: right; padding-top: 10px; border-top: 1px solid #333;">
+                            <p:commandButton value="Close" type="button" onclick="PF('resultDlg').hide()"
+                                             style="background: #666; color: white; border: none; padding: 10px 20px; border-radius: 4px; margin-right: 10px;"/>
+                            <p:commandButton value="Save" action="#{adminController.saveMatchResult}"
+                                             update=":resultsForm" 
+                                             oncomplete="if(!args.validationFailed) PF('resultDlg').hide()"
+                                             styleClass="btn btn-primary"/>
+                        </div>
+                    </div>
+                </h:form>
+            </p:dialog>
+            
+            <!-- Fixture Dialog -->
+            <p:dialog id="fixtureDialog" header="Upcoming Fixture" widgetVar="fixtureDlg" modal="true" 
+                      resizable="false" draggable="false" closable="true" width="500" height="420" appendTo="@(body)">
+                <h:form id="fixtureDialogForm">
+                    <div style="padding: 15px;">
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Opponent *</label>
+                            <p:inputText value="#{adminController.selectedUpcomingMatch.opponent}" 
+                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                         required="true"/>
+                        </div>
+                        
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 50%; padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Date/Time (YYYY-MM-DD HH:MM) *</label>
+                                        <h:inputText value="#{adminController.selectedUpcomingMatch.matchDate}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                                     required="true">
+                                            <f:convertDateTime pattern="yyyy-MM-dd HH:mm"/>
+                                        </h:inputText>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Venue</label>
+                                        <p:inputText value="#{adminController.selectedUpcomingMatch.venue}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Competition</label>
+                            <p:inputText value="#{adminController.selectedUpcomingMatch.competition}" 
+                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <h:selectBooleanCheckbox value="#{adminController.selectedUpcomingMatch.ticketAvailable}" style="margin-right: 8px;"/>
+                            <label style="color: #ccc;">Tickets Available</label>
+                        </div>
+                        
+                        <div style="text-align: right; padding-top: 10px; border-top: 1px solid #333;">
+                            <p:commandButton value="Close" type="button" onclick="PF('fixtureDlg').hide()"
+                                             style="background: #666; color: white; border: none; padding: 10px 20px; border-radius: 4px; margin-right: 10px;"/>
+                            <p:commandButton value="Save" action="#{adminController.saveUpcomingMatch}"
+                                             update=":fixturesForm" 
+                                             oncomplete="if(!args.validationFailed) PF('fixtureDlg').hide()"
+                                             styleClass="btn btn-primary"/>
+                        </div>
+                    </div>
+                </h:form>
+            </p:dialog>
+            
+            <style>
+                .btn-icon { padding: 5px 10px; margin-right: 5px; background: #0047AB; color: white; border: none; border-radius: 3px; cursor: pointer; }
+                .btn-icon:hover { background: #003380; }
+                .btn-danger { background: #dc3545; }
+                .btn-danger:hover { background: #c82333; }
+                .ui-dialog { background: #1e2a3a !important; border: 2px solid #0047AB !important; border-radius: 8px !important; }
+                .ui-dialog-titlebar { background: #0047AB !important; color: white !important; padding: 12px 15px !important; }
+                .ui-dialog-title { color: white !important; font-size: 16px !important; font-weight: bold !important; }
+                .ui-dialog-titlebar-close { background: #ff4444 !important; border: none !important; border-radius: 4px !important; }
+                .ui-dialog-titlebar-close:hover { background: #cc0000 !important; }
+                .ui-dialog-titlebar-close span { color: white !important; }
+                .ui-dialog-content { background: #1e2a3a !important; padding: 0 !important; }
+                .ui-widget-overlay { background: rgba(0,0,0,0.8) !important; }
+            </style>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

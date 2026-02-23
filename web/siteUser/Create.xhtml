@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateSiteUserTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{siteUserController.selected.id}" title="#{bundle.CreateSiteUserTitle_id}" required="true" requiredMessage="#{bundle.CreateSiteUserRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_fullName}" for="fullName" />
+                    <h:inputText id="fullName" value="#{siteUserController.selected.fullName}" title="#{bundle.CreateSiteUserTitle_fullName}" required="true" requiredMessage="#{bundle.CreateSiteUserRequiredMessage_fullName}"/>
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_email}" for="email" />
+                    <h:inputText id="email" value="#{siteUserController.selected.email}" title="#{bundle.CreateSiteUserTitle_email}" required="true" requiredMessage="#{bundle.CreateSiteUserRequiredMessage_email}"/>
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_passwordHash}" for="passwordHash" />
+                    <h:inputText id="passwordHash" value="#{siteUserController.selected.passwordHash}" title="#{bundle.CreateSiteUserTitle_passwordHash}" required="true" requiredMessage="#{bundle.CreateSiteUserRequiredMessage_passwordHash}"/>
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_phone}" for="phone" />
+                    <h:inputText id="phone" value="#{siteUserController.selected.phone}" title="#{bundle.CreateSiteUserTitle_phone}" />
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_registrationDate}" for="registrationDate" />
+                    <h:inputText id="registrationDate" value="#{siteUserController.selected.registrationDate}" title="#{bundle.CreateSiteUserTitle_registrationDate}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_isActive}" for="isActive" />
+                    <h:inputText id="isActive" value="#{siteUserController.selected.isActive}" title="#{bundle.CreateSiteUserTitle_isActive}" />
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_lastLogin}" for="lastLogin" />
+                    <h:inputText id="lastLogin" value="#{siteUserController.selected.lastLogin}" title="#{bundle.CreateSiteUserTitle_lastLogin}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateSiteUserLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{siteUserController.selected.createdAt}" title="#{bundle.CreateSiteUserTitle_createdAt}" required="true" requiredMessage="#{bundle.CreateSiteUserRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{siteUserController.create}" value="#{bundle.CreateSiteUserSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{siteUserController.prepareList}" value="#{bundle.CreateSiteUserShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateSiteUserIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

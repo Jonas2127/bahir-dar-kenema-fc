@@ -1,0 +1,229 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/template.xhtml">
+        
+        <ui:define name="title">Squad - Bahir Dar Kenema FC</ui:define>
+        
+        <ui:define name="content">
+            
+            <style type="text/css">
+                .player-grid-container {
+                    margin-top: 30px;
+                }
+                .player-card-item {
+                    background: #1a1a2e;
+                    border-radius: 10px;
+                    padding: 20px;
+                    text-align: center;
+                    margin: 10px;
+                    display: inline-block;
+                    width: 200px;
+                    vertical-align: top;
+                }
+                .player-card-item:hover {
+                    background: #16213e;
+                    cursor: pointer;
+                }
+                .player-number-badge {
+                    background: #FFD700;
+                    color: #0047AB;
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 50%;
+                    display: inline-block;
+                    line-height: 50px;
+                    font-size: 1.5rem;
+                    font-weight: bold;
+                    margin: 10px auto;
+                }
+                .player-card-name {
+                    color: #FFFFFF;
+                    font-size: 1rem;
+                    margin: 10px 0 5px 0;
+                }
+                .player-card-position {
+                    color: #FFD700;
+                    font-size: 0.9rem;
+                    margin: 0;
+                }
+                .player-card-nationality {
+                    color: #AAAAAA;
+                    font-size: 0.8rem;
+                    margin: 5px 0 0 0;
+                }
+                .ui-dialog {
+                    background: #FFFFFF !important;
+                }
+                .ui-dialog-content {
+                    background: #FFFFFF !important;
+                    color: #333333 !important;
+                }
+                .ui-dialog-titlebar {
+                    background: #0047AB !important;
+                    color: #FFFFFF !important;
+                }
+                .player-detail-box {
+                    background: #FFFFFF;
+                    padding: 20px;
+                    color: #333333;
+                }
+                .player-detail-name {
+                    color: #0047AB;
+                    margin-bottom: 5px;
+                    font-size: 1.5rem;
+                }
+                .player-detail-position {
+                    color: #FFD700;
+                    font-size: 1.2rem;
+                    font-weight: bold;
+                    background: #0047AB;
+                    padding: 5px 15px;
+                    border-radius: 20px;
+                    display: inline-block;
+                }
+                .player-stats-table {
+                    width: 100%;
+                    margin-top: 20px;
+                }
+                .player-stats-table td {
+                    padding: 10px;
+                    border-bottom: 1px solid #EEEEEE;
+                }
+                .player-bio {
+                    margin-top: 20px;
+                    padding-top: 20px;
+                    border-top: 1px solid #DDDDDD;
+                    color: #666666;
+                }
+            </style>
+            
+            <div class="container">
+                <section class="section">
+                    <h1 class="section-title">First Team Squad</h1>
+                    
+                    <h:form id="squadForm">
+                        
+                        <!-- Position Filters -->
+                        <div class="position-filters">
+                            <p:commandButton value="All" 
+                                             action="#{playerController.filterByPosition('ALL')}"
+                                             update="playerPanel"
+                                             styleClass="position-btn #{playerController.selectedPosition == 'ALL' ? 'active' : ''}"/>
+                            <p:commandButton value="Goalkeepers" 
+                                             action="#{playerController.filterByPosition('GK')}"
+                                             update="playerPanel"
+                                             styleClass="position-btn #{playerController.selectedPosition == 'GK' ? 'active' : ''}"/>
+                            <p:commandButton value="Defenders" 
+                                             action="#{playerController.filterByPosition('DEF')}"
+                                             update="playerPanel"
+                                             styleClass="position-btn #{playerController.selectedPosition == 'DEF' ? 'active' : ''}"/>
+                            <p:commandButton value="Midfielders" 
+                                             action="#{playerController.filterByPosition('MID')}"
+                                             update="playerPanel"
+                                             styleClass="position-btn #{playerController.selectedPosition == 'MID' ? 'active' : ''}"/>
+                            <p:commandButton value="Forwards" 
+                                             action="#{playerController.filterByPosition('FWD')}"
+                                             update="playerPanel"
+                                             styleClass="position-btn #{playerController.selectedPosition == 'FWD' ? 'active' : ''}"/>
+                        </div>
+                        
+                        <!-- Player Grid using repeat -->
+                        <h:panelGroup id="playerPanel">
+                            <div class="player-grid-container">
+                                <ui:repeat value="#{playerController.filteredPlayers}" var="player">
+                                    <div class="player-card-item">
+                                        <p:commandLink action="#{playerController.selectPlayer(player)}" 
+                                                       update=":dialogForm:playerDetailPanel" 
+                                                       oncomplete="PF('playerDlg').show();"
+                                                       style="text-decoration: none;">
+                                            <div class="player-number-badge">#{player.jerseyNumber}</div>
+                                            <h4 class="player-card-name">#{player.name}</h4>
+                                            <p class="player-card-position">#{player.positionDisplayName}</p>
+                                            <p class="player-card-nationality">#{player.nationality}</p>
+                                        </p:commandLink>
+                                    </div>
+                                </ui:repeat>
+                            </div>
+                            
+                            <h:panelGroup rendered="#{empty playerController.filteredPlayers}">
+                                <p style="text-align: center; padding: 40px; color: #AAAAAA;">No players found.</p>
+                            </h:panelGroup>
+                        </h:panelGroup>
+                        
+                    </h:form>
+                    
+                    <!-- Player Detail Dialog -->
+                    <p:dialog header="Player Details" widgetVar="playerDlg" modal="true"
+                              width="450" height="500" resizable="false" closable="true" showEffect="fade">
+                        
+                        <h:form id="dialogForm">
+                            <h:panelGroup id="playerDetailPanel">
+                                <h:panelGroup rendered="#{playerController.current != null}">
+                                    <div class="player-detail-box" style="max-height: 400px; overflow-y: auto;">
+                                        <div style="text-align: center;">
+                                            <div class="player-number-badge" style="width: 80px; height: 80px; line-height: 80px; font-size: 2rem;">
+                                                #{playerController.current.jerseyNumber}
+                                            </div>
+                                            
+                                            <h2 class="player-detail-name">
+                                                #{playerController.current.name}
+                                            </h2>
+                                            <span class="player-detail-position">
+                                                #{playerController.current.positionDisplayName}
+                                            </span>
+                                        </div>
+                                        
+                                        <table class="player-stats-table">
+                                            <tr>
+                                                <td><strong>Nationality:</strong></td>
+                                                <td>#{playerController.current.nationality}</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Age:</strong></td>
+                                                <td>#{playerController.current.age} years</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Height:</strong></td>
+                                                <td>#{playerController.current.height} cm</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Weight:</strong></td>
+                                                <td>#{playerController.current.weight} kg</td>
+                                            </tr>
+                                        </table>
+                                        
+                                        <div class="player-bio">
+                                            <strong>Biography:</strong>
+                                            <p style="margin-top: 10px;">
+                                                #{playerController.current.biography}
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Close Button - Outside scrollable area -->
+                                    <div style="text-align: center; padding: 15px; background: #f5f5f5; border-top: 1px solid #DDDDDD;">
+                                        <button type="button" onclick="PF('playerDlg').hide();"
+                                                style="background: #0047AB; color: white; padding: 12px 40px; border: none; border-radius: 5px; cursor: pointer; font-size: 1rem; font-weight: bold;">
+                                            Close
+                                        </button>
+                                    </div>
+                                </h:panelGroup>
+                            </h:panelGroup>
+                        </h:form>
+                        
+                    </p:dialog>
+                    
+                </section>
+            </div>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

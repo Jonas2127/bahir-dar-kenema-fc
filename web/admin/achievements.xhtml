@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+    <ui:composition template="/admin-template.xhtml">
+        <ui:define name="title">Achievements Management</ui:define>
+
+        <ui:define name="content">
+            <h:form id="achievementForm">
+                <p:panel header="Club Achievements Management">
+                    <p:toolbar>
+                        <f:facet name="left">
+                            <p:commandButton value="Add Achievement" icon="ui-icon-plus"
+                                           actionListener="#{adminController.prepareNewAchievement}"
+                                           update=":achievementForm:achievementDialog"
+                                           oncomplete="PF('achievementDlg').show()" />
+                        </f:facet>
+                        <f:facet name="right">
+                            <p:commandButton icon="ui-icon-refresh" 
+                                           update="achievementTable" />
+                        </f:facet>
+                    </p:toolbar>
+
+                    <p:dataTable id="achievementTable" var="achievement" 
+                                value="#{adminController.achievements}"
+                                paginator="true" rows="10"
+                                emptyMessage="No achievements found">
+                        
+                        <p:column headerText="Title" sortBy="#{achievement.title}">
+                            <h:outputText value="#{achievement.title}" />
+                        </p:column>
+                        
+                        <p:column headerText="Competition" sortBy="#{achievement.competition}">
+                            <h:outputText value="#{achievement.competition}" />
+                        </p:column>
+                        
+                        <p:column headerText="Year" sortBy="#{achievement.year}">
+                            <h:outputText value="#{achievement.year}" />
+                        </p:column>
+                        
+                        <p:column headerText="Description">
+                            <h:outputText value="#{achievement.description}" />
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width:120px">
+                            <p:commandButton icon="ui-icon-pencil" title="Edit"
+                                           update=":achievementForm:achievementDialog"
+                                           oncomplete="PF('achievementDlg').show()">
+                                <f:setPropertyActionListener target="#{adminController.selectedAchievement}" 
+                                                           value="#{achievement}" />
+                            </p:commandButton>
+                            <p:commandButton icon="ui-icon-trash" title="Delete"
+                                           actionListener="#{adminController.deleteAchievement(achievement)}"
+                                           update="achievementTable"
+                                           style="margin-left:5px">
+                                <p:confirm header="Confirm" message="Delete this achievement?" 
+                                          icon="ui-icon-alert" />
+                            </p:commandButton>
+                        </p:column>
+                    </p:dataTable>
+                </p:panel>
+
+                <!-- Achievement Dialog -->
+                <p:dialog id="achievementDialog" header="Achievement Details" 
+                         widgetVar="achievementDlg" modal="true" 
+                         width="500" resizable="false">
+                    
+                    <p:outputPanel id="achievementDialogContent">
+                        <h:panelGrid columns="2" cellpadding="5" 
+                                    rendered="#{adminController.selectedAchievement != null}">
+                            
+                            <p:outputLabel value="Title:" for="title" />
+                            <p:inputText id="title" 
+                                        value="#{adminController.selectedAchievement.title}"
+                                        required="true" style="width:100%" />
+                            
+                            <p:outputLabel value="Competition:" for="competition" />
+                            <p:inputText id="competition" 
+                                        value="#{adminController.selectedAchievement.competition}"
+                                        placeholder="e.g., Ethiopian Premier League"
+                                        style="width:100%" />
+                            
+                            <p:outputLabel value="Year:" for="year" />
+                            <p:spinner id="year" 
+                                      value="#{adminController.selectedAchievement.year}"
+                                      min="1950" max="2030" style="width:100%" />
+                            
+                            <p:outputLabel value="Description:" for="description" />
+                            <p:inputTextarea id="description" 
+                                           value="#{adminController.selectedAchievement.description}"
+                                           rows="3" style="width:100%" />
+                        </h:panelGrid>
+                    </p:outputPanel>
+                    
+                    <f:facet name="footer">
+                        <p:commandButton value="Save" icon="ui-icon-check"
+                                       actionListener="#{adminController.saveAchievement}"
+                                       update="achievementTable"
+                                       oncomplete="PF('achievementDlg').hide()" />
+                        <p:commandButton value="Cancel" icon="ui-icon-close"
+                                       onclick="PF('achievementDlg').hide()" 
+                                       type="button" />
+                    </f:facet>
+                </p:dialog>
+
+                <p:confirmDialog global="true" showEffect="fade" hideEffect="fade">
+                    <p:commandButton value="Yes" type="button" 
+                                   styleClass="ui-confirmdialog-yes" icon="ui-icon-check" />
+                    <p:commandButton value="No" type="button" 
+                                   styleClass="ui-confirmdialog-no" icon="ui-icon-close" />
+                </p:confirmDialog>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+</html>

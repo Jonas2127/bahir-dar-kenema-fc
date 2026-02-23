@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <h:head>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>
+            <ui:insert name="title">Admin Dashboard - Bahir Dar Kenema FC</ui:insert>
+        </title>
+        <h:outputStylesheet library="css" name="style.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"/>
+        <style>
+            .admin-wrapper { display: block; min-height: 100vh; }
+            .admin-sidebar { width: 250px; background: #0047AB; color: #FFFFFF; padding: 20px 0; position: fixed; height: 100vh; overflow-y: auto; }
+            .admin-sidebar .logo { text-align: center; padding: 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+            .admin-sidebar .logo h2 { color: #FFD700; font-size: 1.2rem; margin-bottom: 5px; }
+            .admin-sidebar .logo span { font-size: 0.85rem; opacity: 0.8; }
+            .admin-nav { padding: 20px 0; }
+            .admin-nav a { display: block; padding: 12px 25px; color: #FFFFFF; text-decoration: none; }
+            .admin-nav a:hover { background: rgba(255,215,0,0.2); border-left: 3px solid #FFD700; }
+            .admin-nav a i { margin-right: 10px; width: 20px; }
+            .admin-content { margin-left: 250px; background: #f5f6fa; min-height: 100vh; }
+            .admin-header { background: #FFFFFF; padding: 15px 30px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); overflow: hidden; }
+            .admin-header h1 { color: #0047AB; font-size: 1.5rem; float: left; }
+            .admin-header form { float: right; }
+            .admin-main { padding: 30px; }
+            .stat-card { background: #FFFFFF; border-radius: 10px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+            .stat-card h3 { color: #666666; font-size: 0.9rem; margin-bottom: 10px; }
+            .stat-card .stat-value { font-size: 2.5rem; font-weight: bold; color: #0047AB; }
+            .stat-card.yellow .stat-value { color: #FFD700; }
+        </style>
+    </h:head>
+    
+    <h:body>
+        <!-- Check Admin Access -->
+        <f:metadata>
+            <f:viewAction action="#{adminController.checkAdminAccess}"/>
+        </f:metadata>
+        
+        <div class="admin-wrapper">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar">
+                <div class="logo">
+                    <h2>Bahir Dar Kenema FC</h2>
+                    <span>Admin Panel</span>
+                </div>
+                <nav class="admin-nav">
+                    <h:link outcome="/admin/dashboard"><i class="fa fa-dashboard"></i> Dashboard</h:link>
+                    <h:link outcome="/admin/players"><i class="fa fa-users"></i> Players</h:link>
+                    <h:link outcome="/admin/matches"><i class="fa fa-futbol-o"></i> Matches</h:link>
+                    <h:link outcome="/admin/news"><i class="fa fa-newspaper-o"></i> News</h:link>
+                    <h:link outcome="/admin/standings"><i class="fa fa-table"></i> Standings</h:link>
+                    <h:link outcome="/admin/transfers"><i class="fa fa-exchange"></i> Transfers</h:link>
+                    <h:link outcome="/admin/achievements"><i class="fa fa-trophy"></i> Achievements</h:link>
+                    <h:link outcome="/admin/tickets"><i class="fa fa-ticket"></i> Tickets</h:link>
+                    <h:link outcome="/admin/messages"><i class="fa fa-envelope"></i> Messages</h:link>
+                    <h:link outcome="/index"><i class="fa fa-globe"></i> View Site</h:link>
+                </nav>
+            </aside>
+            
+            <!-- Main Content -->
+            <div class="admin-content">
+                <header class="admin-header">
+                    <ui:insert name="backButton">
+                        <div style="float: left;">
+                            <h:link outcome="/admin/dashboard" style="display: inline-block; margin-right: 15px; padding: 8px 15px; background: #0047AB; color: #FFFFFF; text-decoration: none; border-radius: 5px; font-size: 0.9rem;">
+                                <i class="fa fa-arrow-left"></i> Back to Dashboard
+                            </h:link>
+                        </div>
+                    </ui:insert>
+                    <h1 style="float: left; margin: 0;"><ui:insert name="pageTitle">Dashboard</ui:insert></h1>
+                    <div style="float: right;">
+                        <h:form>
+                            <span style="margin-right: 15px;">
+                                <i class="fa fa-user"></i> #{adminUserController.loggedInAdmin.username}
+                            </span>
+                            <p:commandLink action="#{adminUserController.adminLogout}" styleClass="btn btn-outline" ajax="false">
+                                <i class="fa fa-sign-out"></i> Logout
+                            </p:commandLink>
+                        </h:form>
+                    </div>
+                    <div style="clear: both;"></div>
+                </header>
+                
+                <main class="admin-main">
+                    <ui:insert name="content"/>
+                </main>
+            </div>
+        </div>
+        
+        <p:growl id="growl" showDetail="true" life="3000"/>
+    </h:body>
+</html>

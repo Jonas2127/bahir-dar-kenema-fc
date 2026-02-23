@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.EditClubHistoryTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.EditClubHistoryLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{clubHistoryController.selected.id}" title="#{bundle.EditClubHistoryTitle_id}" required="true" requiredMessage="#{bundle.EditClubHistoryRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.EditClubHistoryLabel_year}" for="year" />
+                    <h:inputText id="year" value="#{clubHistoryController.selected.year}" title="#{bundle.EditClubHistoryTitle_year}" required="true" requiredMessage="#{bundle.EditClubHistoryRequiredMessage_year}"/>
+                    <h:outputLabel value="#{bundle.EditClubHistoryLabel_eventTitle}" for="eventTitle" />
+                    <h:inputText id="eventTitle" value="#{clubHistoryController.selected.eventTitle}" title="#{bundle.EditClubHistoryTitle_eventTitle}" required="true" requiredMessage="#{bundle.EditClubHistoryRequiredMessage_eventTitle}"/>
+                    <h:outputLabel value="#{bundle.EditClubHistoryLabel_description}" for="description" />
+                    <h:inputTextarea rows="4" cols="30" id="description" value="#{clubHistoryController.selected.description}" title="#{bundle.EditClubHistoryTitle_description}" />
+                    <h:outputLabel value="#{bundle.EditClubHistoryLabel_imagePath}" for="imagePath" />
+                    <h:inputText id="imagePath" value="#{clubHistoryController.selected.imagePath}" title="#{bundle.EditClubHistoryTitle_imagePath}" />
+                    <h:outputLabel value="#{bundle.EditClubHistoryLabel_eventType}" for="eventType" />
+                    <h:inputText id="eventType" value="#{clubHistoryController.selected.eventType}" title="#{bundle.EditClubHistoryTitle_eventType}" />
+                    <h:outputLabel value="#{bundle.EditClubHistoryLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{clubHistoryController.selected.createdAt}" title="#{bundle.EditClubHistoryTitle_createdAt}" required="true" requiredMessage="#{bundle.EditClubHistoryRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                </h:panelGrid>
+                <h:commandLink action="#{clubHistoryController.update}" value="#{bundle.EditClubHistorySaveLink}"/>
+                <br />
+                <br />
+                <h:link outcome="View" value="#{bundle.EditClubHistoryViewLink}"/>
+                <br />
+                <h:commandLink action="#{clubHistoryController.prepareList}" value="#{bundle.EditClubHistoryShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.EditClubHistoryIndexLink}" />
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

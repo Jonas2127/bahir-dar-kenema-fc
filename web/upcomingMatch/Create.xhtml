@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreateUpcomingMatchTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreateUpcomingMatchLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{upcomingMatchController.selected.id}" title="#{bundle.CreateUpcomingMatchTitle_id}" required="true" requiredMessage="#{bundle.CreateUpcomingMatchRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreateUpcomingMatchLabel_opponent}" for="opponent" />
+                    <h:inputText id="opponent" value="#{upcomingMatchController.selected.opponent}" title="#{bundle.CreateUpcomingMatchTitle_opponent}" required="true" requiredMessage="#{bundle.CreateUpcomingMatchRequiredMessage_opponent}"/>
+                    <h:outputLabel value="#{bundle.CreateUpcomingMatchLabel_matchDate}" for="matchDate" />
+                    <h:inputText id="matchDate" value="#{upcomingMatchController.selected.matchDate}" title="#{bundle.CreateUpcomingMatchTitle_matchDate}" required="true" requiredMessage="#{bundle.CreateUpcomingMatchRequiredMessage_matchDate}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreateUpcomingMatchLabel_venue}" for="venue" />
+                    <h:inputText id="venue" value="#{upcomingMatchController.selected.venue}" title="#{bundle.CreateUpcomingMatchTitle_venue}" />
+                    <h:outputLabel value="#{bundle.CreateUpcomingMatchLabel_competition}" for="competition" />
+                    <h:inputText id="competition" value="#{upcomingMatchController.selected.competition}" title="#{bundle.CreateUpcomingMatchTitle_competition}" />
+                    <h:outputLabel value="#{bundle.CreateUpcomingMatchLabel_ticketAvailable}" for="ticketAvailable" />
+                    <h:inputText id="ticketAvailable" value="#{upcomingMatchController.selected.ticketAvailable}" title="#{bundle.CreateUpcomingMatchTitle_ticketAvailable}" />
+                    <h:outputLabel value="#{bundle.CreateUpcomingMatchLabel_opponentLogo}" for="opponentLogo" />
+                    <h:inputText id="opponentLogo" value="#{upcomingMatchController.selected.opponentLogo}" title="#{bundle.CreateUpcomingMatchTitle_opponentLogo}" />
+                    <h:outputLabel value="#{bundle.CreateUpcomingMatchLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{upcomingMatchController.selected.createdAt}" title="#{bundle.CreateUpcomingMatchTitle_createdAt}" required="true" requiredMessage="#{bundle.CreateUpcomingMatchRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{upcomingMatchController.create}" value="#{bundle.CreateUpcomingMatchSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{upcomingMatchController.prepareList}" value="#{bundle.CreateUpcomingMatchShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreateUpcomingMatchIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

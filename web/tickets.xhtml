@@ -1,0 +1,186 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/template.xhtml">
+        
+        <ui:define name="title">Tickets - Bahir Dar Kenema FC</ui:define>
+        
+        <ui:define name="content">
+            
+            <div class="container">
+                <section class="section">
+                    <h1 class="section-title">Match Tickets</h1>
+                    
+                    <h:form id="ticketForm">
+                        <p:messages id="messages" showDetail="true" closable="true" 
+                                    style="margin-bottom: 20px;"/>
+                        
+                        <!-- STEP 1: Select a Match -->
+                        <h:panelGroup rendered="#{ticketController.selectedMatch == null}">
+                            <h3 style="margin-bottom: 20px; color: white;">Select a Match to Purchase Tickets</h3>
+                            
+                            <div class="row">
+                                <ui:repeat value="#{ticketController.availableMatches}" var="match">
+                                    <div class="col-4" style="margin-bottom: 20px;">
+                                        <div class="card">
+                                            <div class="card-header" style="background: #0047AB; color: white; padding: 15px;">
+                                                <h4 style="margin: 0;">vs #{match.opponent}</h4>
+                                            </div>
+                                            <div class="card-body" style="padding: 20px; background: #1a1a2e;">
+                                                <p style="color: #ccc; margin-bottom: 10px;">
+                                                    <i class="fa fa-calendar"></i> 
+                                                    <h:outputText value="#{match.matchDate}">
+                                                        <f:convertDateTime pattern="EEEE, MMM d, yyyy"/>
+                                                    </h:outputText>
+                                                </p>
+                                                <p style="color: #ccc; margin-bottom: 10px;">
+                                                    <i class="fa fa-clock-o"></i> 
+                                                    <h:outputText value="#{match.matchDate}">
+                                                        <f:convertDateTime pattern="HH:mm"/>
+                                                    </h:outputText>
+                                                </p>
+                                                <p style="color: #ccc; margin-bottom: 15px;">
+                                                    <i class="fa fa-map-marker"></i> #{match.venue}
+                                                </p>
+                                                <p:commandButton value="Buy Tickets" 
+                                                                 action="#{ticketController.selectMatch(match)}"
+                                                                 update="@form"
+                                                                 style="width: 100%; background: #28a745; color: white; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer;"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ui:repeat>
+                            </div>
+                            
+                            <h:panelGroup rendered="#{empty ticketController.availableMatches}">
+                                <div style="text-align: center; color: #999; padding: 60px; background: #1a1a2e; border-radius: 10px;">
+                                    <i class="fa fa-ticket" style="font-size: 48px; margin-bottom: 20px;"></i>
+                                    <p style="font-size: 18px;">No matches with tickets available at this time.</p>
+                                    <p>Please check back later for upcoming home matches.</p>
+                                </div>
+                            </h:panelGroup>
+                        </h:panelGroup>
+                        
+                        <!-- STEP 2: Select Category and Purchase -->
+                        <h:panelGroup rendered="#{ticketController.selectedMatch != null}">
+                            <p:commandButton value="&lt; Back to Matches" 
+                                             action="#{ticketController.clearSelection}"
+                                             update="@form" immediate="true"
+                                             style="background: #666; color: white; border: none; padding: 10px 20px; border-radius: 5px; margin-bottom: 20px;"/>
+                            
+                            <div class="card" style="background: #1a1a2e; border-radius: 10px; overflow: hidden;">
+                                <div class="card-header" style="background: #0047AB; color: white; padding: 20px;">
+                                    <h2 style="margin: 0;">vs #{ticketController.selectedMatch.opponent}</h2>
+                                    <p style="margin: 10px 0 0 0; opacity: 0.9;">
+                                        <h:outputText value="#{ticketController.selectedMatch.matchDate}">
+                                            <f:convertDateTime pattern="EEEE, MMMM d, yyyy - HH:mm"/>
+                                        </h:outputText>
+                                        <br/>#{ticketController.selectedMatch.venue}
+                                    </p>
+                                </div>
+                                <div class="card-body" style="padding: 30px;">
+                                    
+                                    <!-- Check if user is logged in -->
+                                    <h:panelGroup rendered="#{!ticketController.userLoggedIn}">
+                                        <div style="text-align: center; padding: 40px; background: #16213e; border-radius: 10px;">
+                                            <i class="fa fa-user-circle" style="font-size: 48px; color: #0047AB; margin-bottom: 15px;"></i>
+                                            <h3 style="color: white; margin-bottom: 15px;">Login Required</h3>
+                                            <p style="color: #ccc; margin-bottom: 20px;">Please login or register to purchase tickets</p>
+                                            <h:link outcome="/login" style="background: #0047AB; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none; margin-right: 10px;">
+                                                Login
+                                            </h:link>
+                                            <h:link outcome="/register" style="background: #28a745; color: white; padding: 12px 30px; border-radius: 5px; text-decoration: none;">
+                                                Register
+                                            </h:link>
+                                        </div>
+                                    </h:panelGroup>
+                                    
+                                    <!-- Ticket Purchase Form (if logged in) -->
+                                    <h:panelGroup rendered="#{ticketController.userLoggedIn}">
+                                        <h3 style="color: white; margin-bottom: 20px;">Select Ticket Category</h3>
+                                        
+                                        <h:panelGroup rendered="#{empty ticketController.categories}">
+                                            <p style="color: #ff6b6b; padding: 20px; background: #2d2d44; border-radius: 5px;">
+                                                No ticket categories available for this match. Please contact admin.
+                                            </p>
+                                        </h:panelGroup>
+                                        
+                                        <h:panelGroup rendered="#{not empty ticketController.categories}">
+                                            <div style="margin-bottom: 25px;">
+                                                <h:selectOneRadio value="#{ticketController.selectedCategoryId}" 
+                                                                  layout="pageDirection"
+                                                                  style="width: 100%;"
+                                                                  styleClass="ticket-radio">
+                                                    <f:selectItems value="#{ticketController.categories}" var="cat"
+                                                                   itemValue="#{cat.id}"
+                                                                   itemLabel="#{cat.categoryName} - #{cat.price} ETB (#{cat.availableSeats} seats available)"/>
+                                                </h:selectOneRadio>
+                                            </div>
+                                            
+                                            <div style="margin-bottom: 25px;">
+                                                <label style="color: white; font-size: 16px; display: block; margin-bottom: 10px;">
+                                                    Number of Tickets:
+                                                </label>
+                                                <p:spinner id="quantity" value="#{ticketController.quantity}"
+                                                           min="1" max="10" 
+                                                           style="width: 120px;"/>
+                                            </div>
+                                            
+                                            <div style="background: #16213e; padding: 20px; border-radius: 10px; margin-bottom: 25px;">
+                                                <h3 style="color: #28a745; margin: 0;">
+                                                    Total: <h:outputText value="#{ticketController.totalPrice}"/> ETB
+                                                </h3>
+                                            </div>
+                                            
+                                            <p:commandButton value="Complete Purchase" 
+                                                             action="#{ticketController.purchaseTickets}"
+                                                             update="@form"
+                                                             style="width: 100%; background: #28a745; color: white; border: none; padding: 15px; font-size: 18px; font-weight: bold; border-radius: 5px; cursor: pointer;"/>
+                                        </h:panelGroup>
+                                    </h:panelGroup>
+                                    
+                                </div>
+                            </div>
+                            
+                            <!-- Success Message -->
+                            <h:panelGroup rendered="#{ticketController.lastBookingReference != null}">
+                                <div style="margin-top: 20px; background: #28a745; color: white; padding: 30px; border-radius: 10px; text-align: center;">
+                                    <i class="fa fa-check-circle" style="font-size: 48px; margin-bottom: 15px;"></i>
+                                    <h2>Purchase Successful!</h2>
+                                    <p style="font-size: 18px; margin: 15px 0;">Your booking reference is:</p>
+                                    <p style="font-size: 28px; font-weight: bold; background: white; color: #28a745; padding: 15px; border-radius: 5px; display: inline-block;">
+                                        #{ticketController.lastBookingReference}
+                                    </p>
+                                    <p style="margin-top: 15px;">Please save this reference for your records.</p>
+                                </div>
+                            </h:panelGroup>
+                        </h:panelGroup>
+                        
+                    </h:form>
+                    
+                </section>
+            </div>
+            
+            <style>
+                .ticket-radio table { width: 100%; }
+                .ticket-radio td { 
+                    padding: 15px; 
+                    background: #16213e; 
+                    margin-bottom: 10px; 
+                    border-radius: 5px;
+                    color: white;
+                }
+                .ticket-radio label { color: white; font-size: 16px; cursor: pointer; }
+                .ticket-radio input[type="radio"] { margin-right: 10px; }
+            </style>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>

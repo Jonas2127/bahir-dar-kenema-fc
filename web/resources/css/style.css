@@ -1,0 +1,1040 @@
+/* ================================================== */
+/* BAHIR DAR KENEMA FC - Main Stylesheet              */
+/* The Waves of Tana - Blue & Yellow Theme            */
+/* Compatible with older browsers                     */
+/* ================================================== */
+
+/* ==================== RESET & BASE ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, 'Open Sans', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333333;
+    background-color: #F5F5F5;
+}
+
+a {
+    text-decoration: none;
+    color: #0047AB;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #003380;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+/* Clearfix */
+.clearfix:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* ==================== PAGE WRAPPER ==================== */
+.page-wrapper {
+    min-height: 100vh;
+}
+
+.main-content {
+    padding: 20px 0;
+}
+
+
+/* ==================== HEADER ==================== */
+.main-header {
+    background: linear-gradient(135deg, #0047AB 0%, #003380 100%);
+    color: #FFFFFF;
+    padding: 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 15px 20px;
+    overflow: hidden;
+}
+
+.logo-section {
+    float: left;
+}
+
+.logo-section:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.club-logo {
+    float: left;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 3px solid #FFD700;
+    margin-right: 15px;
+}
+
+.club-name {
+    float: left;
+    padding-top: 5px;
+}
+
+.club-name h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin: 0;
+}
+
+.club-name .slogan {
+    font-size: 0.85rem;
+    color: #FFD700;
+    font-style: italic;
+}
+
+/* ==================== NAVIGATION ==================== */
+.main-nav {
+    float: left;
+    margin-left: 50px;
+}
+
+.nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-menu li {
+    float: left;
+    margin-right: 5px;
+}
+
+.nav-link {
+    display: block;
+    padding: 10px 15px;
+    color: #FFFFFF !important;
+    font-weight: 500;
+    font-size: 0.95rem;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+.nav-link:hover {
+    background-color: #FFD700;
+    color: #0047AB !important;
+}
+
+/* ==================== USER SECTION ==================== */
+.user-section {
+    float: right;
+    padding-top: 15px;
+}
+
+.user-name {
+    color: #FFD700;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+
+/* ==================== BUTTONS ==================== */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: #FFD700;
+    color: #0047AB;
+}
+
+.btn-primary:hover {
+    background-color: #E6C200;
+    color: #003380;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: #FFFFFF !important;
+    border: 2px solid #FFFFFF;
+}
+
+.btn-outline:hover {
+    background-color: #FFFFFF;
+    color: #0047AB !important;
+}
+
+.btn-admin {
+    background-color: #28A745;
+    color: #FFFFFF;
+}
+
+.btn-blue {
+    background-color: #0047AB;
+    color: #FFFFFF;
+}
+
+.btn-blue:hover {
+    background-color: #003380;
+}
+
+/* ==================== FOOTER ==================== */
+.main-footer {
+    background: linear-gradient(135deg, #003380 0%, #0047AB 100%);
+    color: #FFFFFF;
+    padding: 40px 0 0 0;
+    margin-top: 40px;
+}
+
+.footer-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+    overflow: hidden;
+}
+
+.footer-section {
+    float: left;
+    width: 25%;
+    padding: 0 15px;
+    margin-bottom: 30px;
+}
+
+.footer-section h3 {
+    color: #FFD700;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #FFD700;
+}
+
+.footer-links li {
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #FFFFFF;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #FFD700;
+}
+
+.contact-info li {
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.contact-info i {
+    float: left;
+    color: #FFD700;
+    width: 20px;
+    margin-right: 10px;
+}
+
+.social-links {
+    overflow: hidden;
+}
+
+.social-icon {
+    float: left;
+    display: block;
+    width: 40px;
+    height: 40px;
+    background-color: #FFD700;
+    color: #0047AB;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    text-align: center;
+    line-height: 40px;
+    margin-right: 10px;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #FFFFFF;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    clear: both;
+}
+
+
+/* ==================== CONTAINERS ==================== */
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 40px 0;
+}
+
+.section-title {
+    font-size: 1.8rem;
+    color: #0047AB;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #FFD700;
+    display: inline-block;
+}
+
+/* ==================== HERO BANNER ==================== */
+.hero-banner {
+    background: linear-gradient(rgba(0, 71, 171, 0.7), rgba(0, 51, 128, 0.75)),
+                url('../images/hero-bg.jpg') center center no-repeat;
+    background-size: contain;
+    background-color: #0047AB;
+    color: #FFFFFF;
+    padding: 80px 20px;
+    text-align: center;
+    margin-top: 90px;
+}
+
+.hero-banner h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-banner .slogan {
+    font-size: 1.5rem;
+    color: #FFD700;
+    font-style: italic;
+}
+
+/* ==================== CARDS ==================== */
+.card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-header {
+    background: #0047AB;
+    color: #FFFFFF;
+    padding: 15px 20px;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* ==================== NEXT MATCH COUNTDOWN ==================== */
+.next-match-panel {
+    background: linear-gradient(135deg, #0047AB 0%, #003380 100%);
+    color: #FFFFFF;
+    border-radius: 10px;
+    padding: 30px;
+    text-align: center;
+}
+
+.next-match-panel h3 {
+    color: #FFD700;
+    margin-bottom: 20px;
+}
+
+.countdown {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.countdown-item {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 10px;
+    min-width: 80px;
+    margin: 0 10px;
+}
+
+.countdown-value {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #FFD700;
+    display: block;
+}
+
+.countdown-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+.opponent-name {
+    font-size: 1.5rem;
+    margin: 15px 0;
+}
+
+.match-info {
+    opacity: 0.9;
+    margin-bottom: 20px;
+}
+
+
+/* ==================== PLAYER CARDS ==================== */
+.player-card {
+    background: #FFFFFF;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.player-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    background: #E6F0FF;
+}
+
+.player-info {
+    padding: 15px;
+    text-align: center;
+}
+
+.player-number {
+    display: inline-block;
+    background: #FFD700;
+    color: #0047AB;
+    font-size: 1.5rem;
+    font-weight: 700;
+    width: 50px;
+    height: 50px;
+    line-height: 50px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.player-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 5px;
+}
+
+.player-position {
+    color: #0047AB;
+    font-weight: 500;
+}
+
+.player-nationality {
+    color: #666666;
+    font-size: 0.9rem;
+}
+
+/* ==================== NEWS CARDS ==================== */
+.news-card {
+    height: 100%;
+}
+
+.news-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.news-content {
+    padding: 20px;
+}
+
+.news-date {
+    color: #666666;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.news-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333333;
+    margin-bottom: 10px;
+}
+
+.news-excerpt {
+    color: #666666;
+    font-size: 0.95rem;
+}
+
+.read-more {
+    color: #0047AB;
+    font-weight: 600;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.read-more:hover {
+    color: #FFD700;
+}
+
+
+/* ==================== PRIMEFACES OVERRIDES ==================== */
+
+/* Panel */
+.ui-panel {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ui-panel .ui-panel-titlebar {
+    background: #0047AB !important;
+    color: #FFD700 !important;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    padding: 15px 20px;
+    font-weight: 600;
+}
+
+.ui-panel .ui-panel-content {
+    padding: 20px;
+    background: #FFFFFF;
+    border-radius: 0 0 10px 10px;
+}
+
+/* DataTable */
+.ui-datatable {
+    border: none;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ui-datatable .ui-datatable-header {
+    background: #0047AB !important;
+    color: #FFFFFF !important;
+    border: none;
+    padding: 15px 20px;
+    font-weight: 600;
+}
+
+.ui-datatable thead th {
+    background: #003380 !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    padding: 12px 15px;
+    font-weight: 600;
+}
+
+.ui-datatable tbody td {
+    border-bottom: 1px solid #DDDDDD !important;
+    padding: 12px 15px;
+}
+
+.ui-datatable tbody tr:hover {
+    background: #E6F0FF !important;
+}
+
+.ui-datatable tbody tr.our-team {
+    background: #FFD700 !important;
+    font-weight: 600;
+}
+
+/* DataGrid */
+.ui-datagrid .ui-datagrid-content {
+    background: transparent;
+    border: none;
+}
+
+/* Button */
+.ui-button {
+    background: #0047AB !important;
+    border: none !important;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.ui-button:hover {
+    background: #FFD700 !important;
+    color: #0047AB !important;
+}
+
+.ui-button.ui-button-secondary {
+    background: #666666 !important;
+}
+
+.ui-button.ui-button-success {
+    background: #28A745 !important;
+}
+
+.ui-button.ui-button-danger {
+    background: #DC3545 !important;
+}
+
+/* Input */
+.ui-inputfield {
+    border: 2px solid #DDDDDD !important;
+    border-radius: 5px;
+    padding: 10px 15px;
+    transition: border-color 0.3s ease;
+}
+
+.ui-inputfield:focus {
+    border-color: #0047AB !important;
+    box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.1);
+}
+
+/* Dialog */
+.ui-dialog {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.ui-dialog .ui-dialog-titlebar {
+    background: #0047AB !important;
+    color: #FFFFFF !important;
+    border: none;
+    border-radius: 10px 10px 0 0;
+    padding: 15px 20px;
+}
+
+.ui-dialog .ui-dialog-content {
+    padding: 20px;
+}
+
+/* Growl */
+.ui-growl {
+    top: 100px;
+}
+
+.ui-growl-item {
+    border-radius: 5px;
+}
+
+/* Menu */
+.ui-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.ui-menuitem-link:hover {
+    background: #E6F0FF !important;
+}
+
+/* Carousel */
+.ui-carousel .ui-carousel-header {
+    background: #0047AB;
+    color: #FFFFFF;
+}
+
+
+/* ==================== FORMS ==================== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333333;
+}
+
+.form-group .ui-inputfield {
+    width: 100%;
+}
+
+.form-error {
+    color: #DC3545;
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* ==================== GRID LAYOUTS (Float-based) ==================== */
+.row {
+    overflow: hidden;
+    margin-left: -15px;
+    margin-right: -15px;
+}
+
+.row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+.col-2 {
+    float: left;
+    width: 50%;
+    padding: 0 15px;
+    margin-bottom: 30px;
+}
+
+.col-3 {
+    float: left;
+    width: 33.333%;
+    padding: 0 15px;
+    margin-bottom: 30px;
+}
+
+.col-4 {
+    float: left;
+    width: 25%;
+    padding: 0 15px;
+    margin-bottom: 20px;
+}
+
+/* ==================== POSITION FILTERS ==================== */
+.position-filters {
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.position-btn {
+    float: left;
+    padding: 10px 25px;
+    border: 2px solid #0047AB;
+    background: #FFFFFF;
+    color: #0047AB;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.position-btn:hover,
+.position-btn.active {
+    background: #0047AB;
+    color: #FFFFFF;
+}
+
+/* ==================== LEAGUE TABLE ==================== */
+.league-table {
+    width: 100%;
+}
+
+.league-table .position-col {
+    width: 50px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.league-table .team-col {
+    text-align: left;
+}
+
+.league-table .stat-col {
+    width: 50px;
+    text-align: center;
+}
+
+.league-table .points-col {
+    width: 60px;
+    text-align: center;
+    font-weight: 700;
+    color: #0047AB;
+}
+
+/* ==================== RESULT BADGES ==================== */
+.result-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.result-win {
+    background: #28A745;
+    color: #FFFFFF;
+}
+
+.result-draw {
+    background: #FFD700;
+    color: #333333;
+}
+
+.result-loss {
+    background: #DC3545;
+    color: #FFFFFF;
+}
+
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+    .col-4 {
+        width: 33.333%;
+    }
+    
+    .col-3 {
+        width: 50%;
+    }
+}
+
+@media (max-width: 768px) {
+    .header-container {
+        text-align: center;
+    }
+    
+    .logo-section {
+        float: none;
+        display: inline-block;
+    }
+    
+    .main-nav {
+        float: none;
+        margin-left: 0;
+        margin-top: 15px;
+    }
+    
+    .nav-menu li {
+        float: none;
+        display: inline-block;
+    }
+    
+    .nav-link {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    .user-section {
+        float: none;
+        margin-top: 15px;
+    }
+    
+    .hero-banner h1 {
+        font-size: 2rem;
+    }
+    
+    .col-4,
+    .col-3,
+    .col-2 {
+        width: 100%;
+    }
+    
+    .footer-section {
+        width: 50%;
+    }
+    
+    .countdown-item {
+        min-width: 60px;
+        margin: 5px;
+    }
+    
+    .countdown-value {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .club-name h1 {
+        font-size: 1.2rem;
+    }
+    
+    .btn {
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+    
+    .footer-section {
+        width: 100%;
+    }
+}
+
+/* ==================== TIMELINE ==================== */
+.timeline {
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline:before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    margin-left: -2px;
+    width: 4px;
+    height: 100%;
+    background: #0047AB;
+    top: 0;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    overflow: hidden;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 50%;
+    margin-left: -40px;
+    z-index: 10;
+}
+
+.timeline-year {
+    display: inline-block;
+    background: #FFD700;
+    color: #0047AB;
+    font-weight: 700;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1.1rem;
+}
+
+.timeline-content {
+    width: 45%;
+    padding: 20px;
+    background: #FFFFFF;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-item:nth-child(odd) .timeline-content {
+    float: right;
+}
+
+.timeline-item:nth-child(even) .timeline-content {
+    float: left;
+}
+
+
+/* ==================== BREADCRUMB ==================== */
+.breadcrumb-link {
+    color: #666666;
+    transition: color 0.3s;
+}
+
+.breadcrumb-link:hover {
+    color: #0047AB;
+}
+
+/* ==================== ADMIN STYLES ==================== */
+.admin-table .ui-datatable-data tr:hover {
+    background: #E6F0FF !important;
+    cursor: pointer;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 15px;
+    border: 2px solid #DDDDDD;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #0047AB;
+}
+
+/* ==================== RESPONSIVE TIMELINE ==================== */
+@media (max-width: 768px) {
+    .timeline:before {
+        left: 20px;
+        margin-left: 0;
+    }
+    
+    .timeline-marker {
+        left: 0;
+        margin-left: 0;
+    }
+    
+    .timeline-year {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+    }
+    
+    .timeline-content {
+        width: calc(100% - 60px);
+        float: right !important;
+        margin-left: 60px;
+    }
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.mt-20 {
+    margin-top: 20px;
+}
+
+.mb-10 {
+    margin-bottom: 10px;
+}
+
+.mb-20 {
+    margin-bottom: 20px;
+}
+
+.p-20 {
+    padding: 20px;
+}
+
+/* Body padding for fixed header */
+body {
+    padding-top: 90px;
+}

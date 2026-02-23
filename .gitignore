@@ -1,0 +1,17 @@
+# NetBeans files  
+/nbproject/private/  
+/build/  
+/dist/  
+/nbproject/project.properties  
+/nbproject/build-impl.xml  
+/nbproject/genfiles.properties  
+# Other common exclusions  
+*.log  
+*.tmp  
+*.bak  
+*.class  
+*.jar  
+*.war  
+*.ear  
+target/  
+.DS_Store 

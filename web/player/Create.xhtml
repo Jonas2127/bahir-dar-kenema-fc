@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.CreatePlayerTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_id}" for="id" />
+                    <h:inputText id="id" value="#{playerController.selected.id}" title="#{bundle.CreatePlayerTitle_id}" required="true" requiredMessage="#{bundle.CreatePlayerRequiredMessage_id}"/>
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_name}" for="name" />
+                    <h:inputText id="name" value="#{playerController.selected.name}" title="#{bundle.CreatePlayerTitle_name}" required="true" requiredMessage="#{bundle.CreatePlayerRequiredMessage_name}"/>
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_position}" for="position" />
+                    <h:inputText id="position" value="#{playerController.selected.position}" title="#{bundle.CreatePlayerTitle_position}" required="true" requiredMessage="#{bundle.CreatePlayerRequiredMessage_position}"/>
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_jerseyNumber}" for="jerseyNumber" />
+                    <h:inputText id="jerseyNumber" value="#{playerController.selected.jerseyNumber}" title="#{bundle.CreatePlayerTitle_jerseyNumber}" required="true" requiredMessage="#{bundle.CreatePlayerRequiredMessage_jerseyNumber}"/>
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_nationality}" for="nationality" />
+                    <h:inputText id="nationality" value="#{playerController.selected.nationality}" title="#{bundle.CreatePlayerTitle_nationality}" required="true" requiredMessage="#{bundle.CreatePlayerRequiredMessage_nationality}"/>
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_dateOfBirth}" for="dateOfBirth" />
+                    <h:inputText id="dateOfBirth" value="#{playerController.selected.dateOfBirth}" title="#{bundle.CreatePlayerTitle_dateOfBirth}" >
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:inputText>
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_height}" for="height" />
+                    <h:inputText id="height" value="#{playerController.selected.height}" title="#{bundle.CreatePlayerTitle_height}" />
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_weight}" for="weight" />
+                    <h:inputText id="weight" value="#{playerController.selected.weight}" title="#{bundle.CreatePlayerTitle_weight}" />
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_imagePath}" for="imagePath" />
+                    <h:inputText id="imagePath" value="#{playerController.selected.imagePath}" title="#{bundle.CreatePlayerTitle_imagePath}" />
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_biography}" for="biography" />
+                    <h:inputTextarea rows="4" cols="30" id="biography" value="#{playerController.selected.biography}" title="#{bundle.CreatePlayerTitle_biography}" />
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_isActive}" for="isActive" />
+                    <h:inputText id="isActive" value="#{playerController.selected.isActive}" title="#{bundle.CreatePlayerTitle_isActive}" />
+                    <h:outputLabel value="#{bundle.CreatePlayerLabel_createdAt}" for="createdAt" />
+                    <h:inputText id="createdAt" value="#{playerController.selected.createdAt}" title="#{bundle.CreatePlayerTitle_createdAt}" required="true" requiredMessage="#{bundle.CreatePlayerRequiredMessage_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:inputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{playerController.create}" value="#{bundle.CreatePlayerSaveLink}" />
+                <br />
+                <br />
+                <h:commandLink action="#{playerController.prepareList}" value="#{bundle.CreatePlayerShowAllLink}" immediate="true"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.CreatePlayerIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

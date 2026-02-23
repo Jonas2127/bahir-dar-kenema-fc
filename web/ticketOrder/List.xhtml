@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ListTicketOrderTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:form styleClass="jsfcrud_list_form">
+                <h:panelGroup id="messagePanel" layout="block">
+                    <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+                </h:panelGroup>
+                <h:outputText escape="false" value="#{bundle.ListTicketOrderEmpty}" rendered="#{ticketOrderController.items.rowCount == 0}"/>
+                <h:panelGroup rendered="#{ticketOrderController.items.rowCount > 0}">
+                    <h:outputText value="#{ticketOrderController.pagination.pageFirstItem + 1}..#{ticketOrderController.pagination.pageLastItem + 1}/#{ticketOrderController.pagination.itemsCount}"/>&nbsp;
+                    <h:commandLink action="#{ticketOrderController.previous}" value="#{bundle.Previous} #{ticketOrderController.pagination.pageSize}" rendered="#{ticketOrderController.pagination.hasPreviousPage}"/>&nbsp;
+                    <h:commandLink action="#{ticketOrderController.next}" value="#{bundle.Next} #{ticketOrderController.pagination.pageSize}" rendered="#{ticketOrderController.pagination.hasNextPage}"/>&nbsp;
+                    <h:dataTable value="#{ticketOrderController.items}" var="item" border="0" cellpadding="2" cellspacing="0" rowClasses="jsfcrud_odd_row,jsfcrud_even_row" rules="all" style="border:solid 1px">
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_id}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.id}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_quantity}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.quantity}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_totalPrice}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.totalPrice}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_orderDate}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.orderDate}">
+                                <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_bookingReference}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.bookingReference}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_status}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.status}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_paymentMethod}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.paymentMethod}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_createdAt}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.createdAt}">
+                                <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                            </h:outputText>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_userId}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.userId}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_matchId}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.matchId}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="#{bundle.ListTicketOrderTitle_categoryId}"/>
+                            </f:facet>
+                            <h:outputText value="#{item.categoryId}"/>
+                        </h:column>
+                        <h:column>
+                            <f:facet name="header">
+                                <h:outputText value="&nbsp;"/>
+                            </f:facet>
+                            <h:commandLink action="#{ticketOrderController.prepareView}" value="#{bundle.ListTicketOrderViewLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{ticketOrderController.prepareEdit}" value="#{bundle.ListTicketOrderEditLink}"/>
+                            <h:outputText value=" "/>
+                            <h:commandLink action="#{ticketOrderController.destroy}" value="#{bundle.ListTicketOrderDestroyLink}"/>
+                        </h:column>
+                    </h:dataTable>
+                </h:panelGroup>
+                <br />
+                <h:commandLink action="#{ticketOrderController.prepareCreate}" value="#{bundle.ListTicketOrderCreateLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ListTicketOrderIndexLink}"/>
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

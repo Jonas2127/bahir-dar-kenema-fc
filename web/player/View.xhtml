@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <ui:composition template="/template.xhtml">
+        <ui:define name="title">
+            <h:outputText value="#{bundle.ViewPlayerTitle}"></h:outputText>
+        </ui:define>
+        <ui:define name="body">
+            <h:panelGroup id="messagePanel" layout="block">
+                <h:messages errorStyle="color: red" infoStyle="color: green" layout="table"/>
+            </h:panelGroup>
+            <h:form>
+                <h:panelGrid columns="2">
+                    <h:outputText value="#{bundle.ViewPlayerLabel_id}"/>
+                    <h:outputText value="#{playerController.selected.id}" title="#{bundle.ViewPlayerTitle_id}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_name}"/>
+                    <h:outputText value="#{playerController.selected.name}" title="#{bundle.ViewPlayerTitle_name}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_position}"/>
+                    <h:outputText value="#{playerController.selected.position}" title="#{bundle.ViewPlayerTitle_position}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_jerseyNumber}"/>
+                    <h:outputText value="#{playerController.selected.jerseyNumber}" title="#{bundle.ViewPlayerTitle_jerseyNumber}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_nationality}"/>
+                    <h:outputText value="#{playerController.selected.nationality}" title="#{bundle.ViewPlayerTitle_nationality}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_dateOfBirth}"/>
+                    <h:outputText value="#{playerController.selected.dateOfBirth}" title="#{bundle.ViewPlayerTitle_dateOfBirth}">
+                        <f:convertDateTime pattern="MM/dd/yyyy" />
+                    </h:outputText>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_height}"/>
+                    <h:outputText value="#{playerController.selected.height}" title="#{bundle.ViewPlayerTitle_height}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_weight}"/>
+                    <h:outputText value="#{playerController.selected.weight}" title="#{bundle.ViewPlayerTitle_weight}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_imagePath}"/>
+                    <h:outputText value="#{playerController.selected.imagePath}" title="#{bundle.ViewPlayerTitle_imagePath}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_biography}"/>
+                    <h:outputText value="#{playerController.selected.biography}" title="#{bundle.ViewPlayerTitle_biography}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_isActive}"/>
+                    <h:outputText value="#{playerController.selected.isActive}" title="#{bundle.ViewPlayerTitle_isActive}"/>
+                    <h:outputText value="#{bundle.ViewPlayerLabel_createdAt}"/>
+                    <h:outputText value="#{playerController.selected.createdAt}" title="#{bundle.ViewPlayerTitle_createdAt}">
+                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                    </h:outputText>
+                </h:panelGrid>
+                <br />
+                <h:commandLink action="#{playerController.destroyAndView}" value="#{bundle.ViewPlayerDestroyLink}"/>
+                <br />
+                <br />
+                <h:link outcome="Edit" value="#{bundle.ViewPlayerEditLink}"/>
+                <br />
+                <h:commandLink action="#{playerController.prepareCreate}" value="#{bundle.ViewPlayerCreateLink}" />
+                <br />
+                <h:commandLink action="#{playerController.prepareList}" value="#{bundle.ViewPlayerShowAllLink}"/>
+                <br />
+                <br />
+                <h:link outcome="/index" value="#{bundle.ViewPlayerIndexLink}"/>
+
+            </h:form>
+        </ui:define>
+    </ui:composition>
+
+</html>

@@ -1,0 +1,207 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:p="http://primefaces.org/ui">
+    
+    <ui:composition template="/admin-template.xhtml">
+        
+        <ui:define name="title">Manage Standings - Admin Panel</ui:define>
+        <ui:define name="pageTitle">League Standings</ui:define>
+        
+        <ui:define name="content">
+            
+            <h:form id="standingsForm">
+                <p:messages id="msgs" showDetail="true" closable="true"/>
+                
+                <div class="card" style="margin-bottom: 20px;">
+                    <p:commandButton value="Add Team" icon="fa fa-plus"
+                                     actionListener="#{adminController.prepareNewStanding}"
+                                     update=":standingDialogForm" oncomplete="PF('standingDlg').show()"
+                                     styleClass="btn btn-primary" process="@this"/>
+                </div>
+                
+                <div class="card">
+                    <h3 style="color: #0047AB; margin-bottom: 20px;">
+                        Ethiopian Premier League Standings
+                    </h3>
+                    
+                    <p:dataTable id="standingsTable" value="#{adminController.standings}" var="standing"
+                                 styleClass="admin-table" rowIndexVar="rowIndex"
+                                 emptyMessage="No standings data">
+                        
+                        <p:column headerText="Pos" style="width: 50px; text-align: center;">
+                            #{rowIndex + 1}
+                        </p:column>
+                        
+                        <p:column headerText="Team">
+                            <h:outputText value="#{standing.teamName}" 
+                                          style="#{standing.ourTeam ? 'font-weight: bold; color: #0047AB;' : ''}"/>
+                        </p:column>
+                        
+                        <p:column headerText="P" style="width: 40px; text-align: center;">
+                            #{standing.played}
+                        </p:column>
+                        
+                        <p:column headerText="W" style="width: 40px; text-align: center;">
+                            #{standing.won}
+                        </p:column>
+                        
+                        <p:column headerText="D" style="width: 40px; text-align: center;">
+                            #{standing.drawn}
+                        </p:column>
+                        
+                        <p:column headerText="L" style="width: 40px; text-align: center;">
+                            #{standing.lost}
+                        </p:column>
+                        
+                        <p:column headerText="GF" style="width: 40px; text-align: center;">
+                            #{standing.goalsFor}
+                        </p:column>
+                        
+                        <p:column headerText="GA" style="width: 40px; text-align: center;">
+                            #{standing.goalsAgainst}
+                        </p:column>
+                        
+                        <p:column headerText="GD" style="width: 50px; text-align: center;">
+                            #{standing.goalDifference}
+                        </p:column>
+                        
+                        <p:column headerText="Pts" style="width: 50px; text-align: center; font-weight: bold;">
+                            #{standing.points}
+                        </p:column>
+                        
+                        <p:column headerText="Actions" style="width: 120px;">
+                            <p:commandButton icon="fa fa-edit" title="Edit"
+                                             actionListener="#{adminController.setSelectedStanding(standing)}"
+                                             update=":standingDialogForm" oncomplete="PF('standingDlg').show()"
+                                             styleClass="btn-icon" process="@this"/>
+                            <p:commandButton icon="fa fa-trash" title="Delete"
+                                             action="#{adminController.deleteStanding(standing)}"
+                                             update="@form" 
+                                             styleClass="btn-icon btn-danger" process="@this"/>
+                        </p:column>
+                    </p:dataTable>
+                </div>
+                
+                <!-- Legend -->
+                <div class="card" style="margin-top: 20px;">
+                    <p style="color: #aaa;">
+                        P = Played, W = Won, D = Drawn, L = Lost, GF = Goals For, GA = Goals Against, GD = Goal Difference, Pts = Points
+                    </p>
+                </div>
+            </h:form>
+            
+            <!-- Standing Edit Dialog -->
+            <p:dialog id="standingDialog" header="Team Statistics" widgetVar="standingDlg" modal="true" 
+                      resizable="false" draggable="false" closable="true" width="500" height="520" appendTo="@(body)">
+                <h:form id="standingDialogForm">
+                    <div style="padding: 15px;">
+                        <div style="margin-bottom: 10px;">
+                            <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Team Name *</label>
+                            <p:inputText value="#{adminController.selectedStanding.teamName}" 
+                                         style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"
+                                         required="true"/>
+                        </div>
+                        
+                        <table style="width: 100%;">
+                            <tr>
+                                <td style="width: 50%; padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Played</label>
+                                        <p:inputText value="#{adminController.selectedStanding.played}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                                <td style="width: 50%; padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Points</label>
+                                        <p:inputText value="#{adminController.selectedStanding.points}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Won</label>
+                                        <p:inputText value="#{adminController.selectedStanding.won}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                                <td style="padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Drawn</label>
+                                        <p:inputText value="#{adminController.selectedStanding.drawn}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Lost</label>
+                                        <p:inputText value="#{adminController.selectedStanding.lost}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                                <td style="padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Goals For</label>
+                                        <p:inputText value="#{adminController.selectedStanding.goalsFor}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="padding-right: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Goals Against</label>
+                                        <p:inputText value="#{adminController.selectedStanding.goalsAgainst}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                                <td style="padding-left: 10px;">
+                                    <div style="margin-bottom: 10px;">
+                                        <label style="display: block; color: #ccc; margin-bottom: 3px; font-weight: bold;">Goal Difference</label>
+                                        <p:inputText value="#{adminController.selectedStanding.goalDifference}" 
+                                                     style="width: 100%; padding: 8px; background: #16213e; border: 1px solid #0047AB; color: white; border-radius: 4px;"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                        <div style="text-align: right; padding-top: 15px; border-top: 1px solid #333;">
+                            <p:commandButton value="Close" type="button" onclick="PF('standingDlg').hide()"
+                                             style="background: #666; color: white; border: none; padding: 10px 20px; border-radius: 4px; margin-right: 10px;"/>
+                            <p:commandButton value="Save" action="#{adminController.saveStanding}"
+                                             update=":standingsForm" 
+                                             oncomplete="if(!args.validationFailed) PF('standingDlg').hide()"
+                                             styleClass="btn btn-primary"/>
+                        </div>
+                    </div>
+                </h:form>
+            </p:dialog>
+            
+            <style>
+                .btn-icon { padding: 5px 10px; margin-right: 5px; background: #0047AB; color: white; border: none; border-radius: 3px; cursor: pointer; }
+                .btn-icon:hover { background: #003380; }
+                .btn-danger { background: #dc3545; }
+                .btn-danger:hover { background: #c82333; }
+                .ui-dialog { background: #1e2a3a !important; border: 2px solid #0047AB !important; border-radius: 8px !important; }
+                .ui-dialog-titlebar { background: #0047AB !important; color: white !important; padding: 12px 15px !important; }
+                .ui-dialog-title { color: white !important; font-size: 16px !important; font-weight: bold !important; }
+                .ui-dialog-titlebar-close { background: #ff4444 !important; border: none !important; border-radius: 4px !important; }
+                .ui-dialog-titlebar-close:hover { background: #cc0000 !important; }
+                .ui-dialog-titlebar-close span { color: white !important; }
+                .ui-dialog-content { background: #1e2a3a !important; padding: 0 !important; }
+                .ui-widget-overlay { background: rgba(0,0,0,0.8) !important; }
+            </style>
+            
+        </ui:define>
+        
+    </ui:composition>
+</html>
